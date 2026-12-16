@@ -184,7 +184,7 @@ public class RatesRepository
 
     comand.Parameters.AddWithValue("start", start);
     comand.Parameters.AddWithValue("end", end);
-    comand.Parameters.AddWithValue("id", (object?)id ?? DBNull.Value);
+    comand.Parameters.AddWithValue("id", NpgsqlDbType.Integer, (object?)id ?? DBNull.Value);
     await using var reader = await comand.ExecuteReaderAsync();
     var exchangeRates = new List<ExchangeRate>();
 

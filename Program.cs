@@ -1,4 +1,5 @@
 using System.Windows.Forms;
+using DotNetEnv;
 using Npgsql;
 
 internal static class Program
@@ -6,7 +7,12 @@ internal static class Program
   [STAThread]
   private static void Main()
   {
-    const string connectionString = "Host=localhost;Port=5432;Username=appuser;Password=;Database=currency_db";
+    Env.Load();
+    string? connectionString = Environment.GetEnvironmentVariable("DB_CONNECTION_STRING");
+    if (string.IsNullOrEmpty(connectionString))
+    {
+      return;
+    }
 
     ApplicationConfiguration.Initialize();
 
