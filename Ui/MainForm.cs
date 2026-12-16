@@ -241,6 +241,8 @@ public partial class MainForm : Form
         : 0;
   }
 
+  
+
   private async Task UpdateDatabaseDateRange()
   {
     var allRates = await _ratesRepository.getExchangeRate(DateOnly.MinValue, DateOnly.MaxValue);
