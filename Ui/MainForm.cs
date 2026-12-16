@@ -56,6 +56,7 @@ public partial class MainForm : Form
 
   }
 
+
   private async void LoadBtn_Click(object? sender, EventArgs e)
   {
     SetLoading(true);
@@ -65,61 +66,21 @@ public partial class MainForm : Form
       var newCurr = await BnmClient.GetCurrencies()
           ?? throw new InvalidOperationException("НБМ не вернул список валют.");
       await _ratesRepository.pushCurrencyInDB(newCurr);
-      
-    }
-    catch (System.Exception ex)
-    {
-      MessageBox.Show(
-          this,
-          $"Ошибка получения актуальных Валют: {ex.Message}",
-          "Ошибка загрузки",
-          MessageBoxButtons.OK,
-          MessageBoxIcon.Error);
 
-      if (dateRangeStatusLabel.Text == "Загрузка курсов...")
-        dateRangeStatusLabel.Text = "Загрузка прервана";
+      int loaded = 0;
+      int skiped = 0;
+      var errors = new List<string>();
 
-      SetLoading(false);
+      var endDate = DateOnly.FromDateTime(DateTime.Now);
+      var startDate = endDate.AddDays(-29);
 
-      return;
-    }
+      HashSet<DateOnly> haveDates = await _ratesRepository.GetRateDates(startDate, endDate);
 
-    int loaded = 0;
-    int skiped = 0;
-    var errors = new List<string>();
-
-    var endDate = DateOnly.FromDateTime(DateTime.Now);
-    var startDate = endDate.AddDays(-29);
-
-    HashSet<DateOnly> haveDates;
-    try
-    {
-       haveDates = await _ratesRepository.GetRateDates(startDate, endDate);
-
-    }
-    catch (System.Exception ex)
-    {
-      MessageBox.Show(
-          this,
-          $"Ошибка получения дат из базы данных: {ex.Message}",
-          "Ошибка загрузки",
-          MessageBoxButtons.OK,
-          MessageBoxIcon.Error);
-
-      if (dateRangeStatusLabel.Text == "Загрузка курсов...")
-        dateRangeStatusLabel.Text = "Загрузка прервана";
-
-      SetLoading(false);
-
-      return;
-    }
-
-
-    for (var currDate = startDate; currDate <= endDate; currDate = currDate.AddDays(1))
-    {
-      try
+      for (var currDate = startDate; currDate <= endDate; currDate = currDate.AddDays(1))
       {
-          if(haveDates.Contains(currDate))
+        try
+        {
+          if (haveDates.Contains(currDate))
           {
             skiped++;
             continue;
@@ -132,40 +93,37 @@ public partial class MainForm : Form
             );
           loaded++;
 
-      }
-      
-      catch(NoHaveDataException ex)
-      {
-        errors.Add(ex.Message);
-      }
-      catch (Npgsql.NpgsqlException ex)
-      {
-        MessageBox.Show(
-          this,
-          $"Не удалось загрузить В базу данных курсы валют: {ex.Message}",
-          "Ошибка загрузки",
-          MessageBoxButtons.OK,
-          MessageBoxIcon.Error);
-        
-        errors.Add($"{currDate} - Ошибка загрузки в Базу данных");
-        break;
-      }
-      catch(System.Exception)
-      {
-        errors.Add($"{currDate} - Ошибка получения данных");
+        }
+
+        catch (NoHaveDataException ex)
+        {
+          errors.Add(ex.Message);
+        }
+        catch (Npgsql.NpgsqlException ex)
+        {
+          MessageBox.Show(
+            this,
+            $"Не удалось загрузить В базу данных курсы валют: {ex.Message}",
+            "Ошибка загрузки",
+            MessageBoxButtons.OK,
+            MessageBoxIcon.Error);
+
+          errors.Add($"{currDate} - Ошибка загрузки в Базу данных");
+          break;
+        }
+        catch (System.Exception)
+        {
+          errors.Add($"{currDate} - Ошибка получения данных");
+        }
+
       }
 
-    }
-
-    MessageBox.Show(
-        this,
-        $"Загружено дней: {loaded}\nПропущено дней: {skiped}\nС ошибкой:{errors.Count}\n{(errors.Count != 0 ? string.Join(",\n", errors) : "")}",
-        "Загрузка завершена",
-        MessageBoxButtons.OK,
-        MessageBoxIcon.Information);
-
-    try
-    {
+      MessageBox.Show(
+      this,
+      $"Загружено дней: {loaded}\nПропущено дней: {skiped}\nС ошибкой:{errors.Count}\n{(errors.Count != 0 ? string.Join(",\n", errors) : "")}",
+      "Загрузка завершена",
+      MessageBoxButtons.OK,
+      MessageBoxIcon.Information);
       var selectedId = comboBox1.SelectedValue is int id ? id : 0;
       await UpdateCurrencies(selectedId);
       await UpdateTableRate();
@@ -180,11 +138,11 @@ public partial class MainForm : Form
     catch (System.Exception ex)
     {
       MessageBox.Show(
-        this,
-        $"Не удалось загрузить курсы валют: {ex.Message}",
-        "Ошибка загрузки",
-        MessageBoxButtons.OK,
-        MessageBoxIcon.Error);
+          this,
+          $"Ошибка выполнения: {ex.Message}",
+          "Ошибка загрузки",
+          MessageBoxButtons.OK,
+          MessageBoxIcon.Error);
     }
     finally
     {
@@ -193,8 +151,6 @@ public partial class MainForm : Form
 
       SetLoading(false);
     }
-
-
 
   }
 
