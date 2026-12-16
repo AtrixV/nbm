@@ -11,7 +11,7 @@
    ``` C#
    "Host={host};Port={port};Username={username};Password={yourPassword};Database={dataBase}"
    ```
-   где 
+   где\n
    {host} - хост подключения
    {port} - порт подключения
    {username} - пользователь у которого есть права на внесение изменений в базе данных
