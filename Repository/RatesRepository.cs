@@ -1,12 +1,3 @@
-using System.Data.Common;
-using System.Globalization;
-using System.Net.Http;
-using System.Runtime.CompilerServices;
-using System.Text;
-using System.Text.RegularExpressions;
-using System.Xml.Linq;
-using HtmlAgilityPack;
-using Microsoft.VisualBasic;
 using Npgsql;
 using NpgsqlTypes;
 
@@ -71,6 +62,9 @@ public class RatesRepository
 
   public async Task pushRateInDB(List<ExchangeRate> exchangeRates)
   {
+
+
+
     var sql = """
       INSERT INTO exchange_rates(currency_id, rate, unit, date)
       SELECT
@@ -103,10 +97,57 @@ public class RatesRepository
     await command.ExecuteNonQueryAsync();
   }
 
+  private async Task<List<ExchangeRate>> getNeededExchangeRate(List<ExchangeRate> exchangeRates, DateOnly start, DateOnly end)
+  {
+    var neededExchangeRates = new List<ExchangeRate>();
+    var existingDates = new List<DateOnly>();
 
+    var sql = """
+      SELECT DISTINCT date FROM exchange_rates 
+      WHERE date BETWEEN @start AND @end
+      ORDER BY date
+    """;
+    await using var comand = _dataSource.CreateCommand(sql);
 
+    comand.Parameters.AddWithValue("start", start);
+    comand.Parameters.AddWithValue("end", end);
 
+    await using var reader = await comand.ExecuteReaderAsync();
 
+    while (await reader.ReadAsync())
+    {
+      existingDates.Add(DateOnly.FromDateTime(reader.GetDateTime(0)));
+    }
+    
+    neededExchangeRates = exchangeRates
+      .Where(rate => !existingDates.Contains(rate.Date))
+      .ToList();
+
+    return neededExchangeRates;
+  }
+
+  public async Task<HashSet<DateOnly>> GetRateDates(DateOnly start, DateOnly end)
+  {
+    const string sql = """
+        SELECT DISTINCT date
+        FROM exchange_rates
+        WHERE date BETWEEN @start AND @end;
+        """;
+
+    await using var command = _dataSource.CreateCommand(sql);
+    command.Parameters.AddWithValue("start", start);
+    command.Parameters.AddWithValue("end", end);
+
+    await using var reader = await command.ExecuteReaderAsync();
+    var dates = new HashSet<DateOnly>();
+
+    while (await reader.ReadAsync())
+    {
+      dates.Add(DateOnly.FromDateTime(reader.GetDateTime(0)));
+    }
+
+    return dates;
+  }
 
   public async Task<List<Currency>> getCurrencies()
   {
@@ -131,10 +172,13 @@ public class RatesRepository
 
   public async Task<List<ExchangeRate>> getExchangeRate(DateOnly start, DateOnly end, int? id = null)
   {
+
+
     var sql = """
       SELECT e.id, c.code, c.name, e.unit, e.rate, e.date FROM exchange_rates e 
       JOIN currencies c ON c.id = e.currency_id
       WHERE (e.date BETWEEN @start AND @end) AND (@id IS NULL OR c.id = @id)
+      ORDER BY e.date, c.code
     """;
     await using var comand = _dataSource.CreateCommand(sql);
 

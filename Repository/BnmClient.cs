@@ -14,7 +14,7 @@ using HtmlDocument = HtmlAgilityPack.HtmlDocument;
 
 public class BnmClient
 {
-  static private async Task<string?> getRateSource(DateOnly endDate, int days = 30)
+  static private async Task<string?> getRateSource(DateOnly endDate, int days = 0)
   {
     var client = new HttpClient();
 
@@ -70,10 +70,10 @@ public class BnmClient
     return null;
   }
 
-  public static async Task<List<ExchangeRate>?> getRates(DateOnly endDate, int days = 30)
+  public static async Task<List<ExchangeRate>?> getRates(DateOnly endDate, int days = 0)
   {
     var client = new HttpClient();
-    var rateSource = await getRateSource(endDate);
+    var rateSource = await getRateSource(endDate, days);
     if (string.IsNullOrEmpty(rateSource))
     {
       return null;
@@ -150,7 +150,7 @@ public class BnmClient
         });
       }
     }
-    return ExchangeRates;
+    return ExchangeRates.Count > 0 ? ExchangeRates : null;
 
   }
   public static async Task<List<Currency>?> GetCurrencies()

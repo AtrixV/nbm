@@ -1,252 +1,309 @@
-using System.Windows.Forms;
-
 public partial class MainForm : Form
 {
-  private const string EmptyStateText = "Нет данных за выбранный период. Нажмите «Загрузить за месяц».";
   private readonly RatesRepository _ratesRepository;
-  private bool _repositoryInitialized;
 
-  public MainForm(RatesRepository ratesRepository)
-  {
-    _ratesRepository = ratesRepository ?? throw new ArgumentNullException(nameof(ratesRepository));
+  public MainForm(RatesRepository ratesRepository){
+    _ratesRepository = ratesRepository;
     InitializeComponent();
+
+    comboBox1.DisplayMember = "Code";
+    comboBox1.ValueMember = "Id";
+
+    dataGridView1.AutoGenerateColumns = false;
+    dataGridView1.Columns.Clear();
+    dataGridView1.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+
+    dataGridView1.Columns.AddRange(
+        new DataGridViewTextBoxColumn
+        {
+          Name = "Date",
+          HeaderText = "Дата",
+          DataPropertyName = nameof(ExchangeRate.Date),
+          DefaultCellStyle = new DataGridViewCellStyle { Format = "dd.MM.yyyy" }
+        },
+        new DataGridViewTextBoxColumn
+        {
+          Name = "Code",
+          HeaderText = "Код",
+          DataPropertyName = nameof(ExchangeRate.CurrencyCode)
+        },
+        new DataGridViewTextBoxColumn
+        {
+          Name = "Name",
+          HeaderText = "Название",
+          DataPropertyName = nameof(ExchangeRate.CurrencyName)
+        },
+        new DataGridViewTextBoxColumn
+        {
+          Name = "Nominal",
+          HeaderText = "Номинал",
+          DataPropertyName = nameof(ExchangeRate.Nominal)
+        },
+        new DataGridViewTextBoxColumn
+        {
+          Name = "Rate",
+          HeaderText = "Курс",
+          DataPropertyName = nameof(ExchangeRate.Rate),
+          DefaultCellStyle = new DataGridViewCellStyle { Format = "0.######" }
+        });
+
+
+    Load += MainForm_Load;
+    button1.Click += ShowBtn_Click;
+    button2.Click += LoadBtn_Click;
+
+
+
   }
 
-  private async void MainForm_Load(object? sender, EventArgs e)
+  private async void LoadBtn_Click(object? sender, EventArgs e)
   {
+    SetLoading(true);
+
     try
     {
-      await EnsureRepositoryInitializedAsync();
-      await RefreshCurrenciesAsync();
-      await RefreshDatabaseRangeAsync();
+      var newCurr = await BnmClient.GetCurrencies()
+          ?? throw new InvalidOperationException("НБМ не вернул список валют.");
+      await _ratesRepository.pushCurrencyInDB(newCurr);
+      
     }
-    catch (Exception exception)
-    {
-      databaseLabel.Text = "База данных недоступна";
-      MessageBox.Show(
-        this,
-        $"Не удалось подключиться к базе данных.{Environment.NewLine}{exception.Message}",
-        "Ошибка подключения",
-        MessageBoxButtons.OK,
-        MessageBoxIcon.Error);
-    }
-  }
-
-  private async void ShowButton_Click(object? sender, EventArgs e)
-  {
-    var start = DateOnly.FromDateTime(dateFrom.Value);
-    var end = DateOnly.FromDateTime(dateTo.Value);
-
-    if (start > end)
+    catch (System.Exception ex)
     {
       MessageBox.Show(
-        this,
-        "Дата начала не может быть позже даты окончания",
-        "Неправильный период",
-        MessageBoxButtons.OK,
-        MessageBoxIcon.Warning);
+          this,
+          $"Ошибка получения актуальных Валют: {ex.Message}",
+          "Ошибка загрузки",
+          MessageBoxButtons.OK,
+          MessageBoxIcon.Error);
+
+      if (dateRangeStatusLabel.Text == "Загрузка курсов...")
+        dateRangeStatusLabel.Text = "Загрузка прервана";
+
+      SetLoading(false);
+
       return;
     }
 
+    int loaded = 0;
+    int skiped = 0;
+    var errors = new List<string>();
+
+    var endDate = DateOnly.FromDateTime(DateTime.Now);
+    var startDate = endDate.AddDays(-29);
+
+    HashSet<DateOnly> haveDates;
     try
     {
-      await EnsureRepositoryInitializedAsync();
-      var selectedCurrencyId = (currencyBox.SelectedItem as CurrencyChoice)?.Id;
-      var rates = await _ratesRepository.getExchangeRate(start, end, selectedCurrencyId);
-      var rows = rates
-        .OrderBy(rate => rate.Date)
-        .ThenBy(rate => rate.CurrencyCode, StringComparer.Ordinal)
-        .Select(rate => new RateGridRow(
-          rate.Date,
-          rate.CurrencyCode,
-          rate.CurrencyName,
-          rate.Nominal,
-          rate.Rate))
-        .ToList();
+       haveDates = await _ratesRepository.GetRateDates(startDate, endDate);
 
-      ratesGrid.DataSource = rows;
-      recordsLabel.Text = $"Записей: {rows.Count}";
-      emptyStateLabel.Text = EmptyStateText;
-      emptyStateLabel.Visible = rows.Count == 0;
-      emptyStateLabel.BringToFront();
-      await RefreshDatabaseRangeAsync();
     }
-    catch (Exception exception)
+    catch (System.Exception ex)
+    {
+      MessageBox.Show(
+          this,
+          $"Ошибка получения дат из базы данных: {ex.Message}",
+          "Ошибка загрузки",
+          MessageBoxButtons.OK,
+          MessageBoxIcon.Error);
+
+      if (dateRangeStatusLabel.Text == "Загрузка курсов...")
+        dateRangeStatusLabel.Text = "Загрузка прервана";
+
+      SetLoading(false);
+
+      return;
+    }
+
+
+    for (var currDate = startDate; currDate <= endDate; currDate = currDate.AddDays(1))
+    {
+      try
+      {
+          if(haveDates.Contains(currDate))
+          {
+            skiped++;
+            continue;
+          }
+
+          var newRates = await BnmClient.getRates(currDate)
+            ?? throw new NoHaveDataException(currDate);
+          await _ratesRepository.pushRateInDB(
+              newRates
+            );
+          loaded++;
+
+      }
+      
+      catch(NoHaveDataException ex)
+      {
+        errors.Add(ex.Message);
+      }
+      catch (Npgsql.NpgsqlException ex)
+      {
+        MessageBox.Show(
+          this,
+          $"Не удалось загрузить В базу данных курсы валют: {ex.Message}",
+          "Ошибка загрузки",
+          MessageBoxButtons.OK,
+          MessageBoxIcon.Error);
+        
+        errors.Add($"{currDate} - Ошибка загрузки в Базу данных");
+        break;
+      }
+      catch(System.Exception)
+      {
+        errors.Add($"{currDate} - Ошибка получения данных");
+      }
+
+    }
+
+    MessageBox.Show(
+        this,
+        $"Загружено дней: {loaded}\nПропущено дней: {skiped}\nС ошибкой:{errors.Count}\n{(errors.Count != 0 ? string.Join(",\n", errors) : "")}",
+        "Загрузка завершена",
+        MessageBoxButtons.OK,
+        MessageBoxIcon.Information);
+
+    try
+    {
+      var selectedId = comboBox1.SelectedValue is int id ? id : 0;
+      await UpdateCurrencies(selectedId);
+      await UpdateTableRate();
+      await UpdateDatabaseDateRange();
+
+    }
+    catch (InvalidPeriodException ex)
+    {
+      MessageBox.Show(
+        this, ex.Message, "Неверный период", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+    }
+    catch (System.Exception ex)
     {
       MessageBox.Show(
         this,
-        $"Не удалось получить курсы из базы данных.{Environment.NewLine}{exception.Message}",
+        $"Не удалось загрузить курсы валют: {ex.Message}",
+        "Ошибка загрузки",
+        MessageBoxButtons.OK,
+        MessageBoxIcon.Error);
+    }
+    finally
+    {
+      if (dateRangeStatusLabel.Text == "Загрузка курсов...")
+        dateRangeStatusLabel.Text = "Загрузка прервана";
+
+      SetLoading(false);
+    }
+
+
+
+  }
+
+  private async void ShowBtn_Click(object? sender, EventArgs e)
+  {
+    try
+    {
+      await UpdateTableRate();
+    }
+    catch (InvalidPeriodException ex)
+    {
+      MessageBox.Show(
+        this, ex.Message, "Неверный период", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+    }
+    catch (Exception ex)
+    {
+      MessageBox.Show(
+        this,
+        $"Не удалось получить курсы: {ex.Message}",
         "Ошибка чтения данных",
         MessageBoxButtons.OK,
         MessageBoxIcon.Error);
     }
   }
 
-  private async void MonthButton_Click(object? sender, EventArgs e)
+  private async void MainForm_Load(object? sender, EventArgs e)
   {
-    var loadedDays = 0;
-    var skippedDays = 0;
-    var failedDays = 0;
-    var errors = new List<string>();
-    var today = DateOnly.FromDateTime(DateTime.Today);
-    var firstDay = today.AddDays(-30);
-    const int totalDays = 31;
-
-    SetBusy(true);
-    progressBar.Maximum = totalDays;
-    progressBar.Value = 0;
-    progressBar.Visible = true;
-
     try
     {
-      await EnsureRepositoryInitializedAsync();
-
-      var completedDays = 0;
-      for (var date = firstDay; date <= today; date = date.AddDays(1))
-      {
-        databaseLabel.Text = $"Загрузка: {date:dd.MM.yyyy}";
-        try
-        {
-          var existingRates = await _ratesRepository.getExchangeRate(date, date);
-          if (existingRates.Count > 0)
-          {
-            skippedDays++;
-          }
-          else
-          {
-            var downloadedRates = await BnmClient.getRates(date);
-            if (downloadedRates is null)
-            {
-              failedDays++;
-              errors.Add($"{date:dd.MM.yyyy}: НБМ не вернул данные.");
-            }
-            else
-            {
-              var dayRates = downloadedRates
-                .Where(rate => rate.Date == date)
-                .ToList();
-
-              if (dayRates.Count == 0)
-              {
-                failedDays++;
-                errors.Add($"{date:dd.MM.yyyy}: за эту дату нет опубликованных курсов.");
-              }
-              else
-              {
-                var currencies = dayRates
-                  .GroupBy(rate => rate.CurrencyCode, StringComparer.Ordinal)
-                  .Select(group => group.First())
-                  .Select(rate => new Currency
-                  {
-                    Code = rate.CurrencyCode,
-                    Name = rate.CurrencyName
-                  })
-                  .ToList();
-
-                await _ratesRepository.pushCurrencyInDB(currencies);
-                await _ratesRepository.pushRateInDB(dayRates);
-                loadedDays++;
-              }
-            }
-          }
-        }
-        catch (Exception exception)
-        {
-          failedDays++;
-          errors.Add($"{date:dd.MM.yyyy}: {exception.Message}");
-        }
-
-        completedDays++;
-        progressBar.Value = completedDays;
-        recordsLabel.Text = $"Загружено: {loadedDays}, пропущено: {skippedDays}, ошибок: {failedDays}";
-      }
-
-      await RefreshCurrenciesAsync();
-      await RefreshDatabaseRangeAsync();
+      await _ratesRepository.InitializeAsync();
+      await UpdateCurrencies();
+      await UpdateTableRate();
+      await UpdateDatabaseDateRange();
     }
-    catch (Exception exception)
+    catch (InvalidPeriodException ex)
     {
-      failedDays++;
-      errors.Add($"Загрузка прервана: {exception.Message}");
+      MessageBox.Show(
+        this, ex.Message, "Неверный период", MessageBoxButtons.OK, MessageBoxIcon.Warning);
     }
-    finally
+    catch (Exception ex)
     {
-      progressBar.Visible = false;
-      SetBusy(false);
+      MessageBox.Show(
+        this,
+        $"Не удалось загрузить форму: {ex.Message}",
+        "Ошибка инициализации",
+        MessageBoxButtons.OK,
+        MessageBoxIcon.Error);
     }
-
-    var summary = $"Загружено дней: {loadedDays}{Environment.NewLine}" +
-                  $"Пропущено дней: {skippedDays}{Environment.NewLine}" +
-                  $"С ошибкой: {failedDays}";
-    if (errors.Count > 0)
-    {
-      summary += Environment.NewLine + Environment.NewLine +
-                 string.Join(Environment.NewLine, errors.Take(5));
-      if (errors.Count > 5)
-      {
-        summary += $"{Environment.NewLine}... и ещё {errors.Count - 5}.";
-      }
-    }
-
-    MessageBox.Show(
-      this,
-      summary,
-      "Результат загрузки",
-      MessageBoxButtons.OK,
-      failedDays == 0 ? MessageBoxIcon.Information : MessageBoxIcon.Warning);
   }
 
-  private async Task EnsureRepositoryInitializedAsync()
+  private async Task UpdateTableRate()
   {
-    if (_repositoryInitialized)
-    {
-      return;
-    }
+    var start = DateOnly.FromDateTime(dateTimePicker1.Value);
+    var end = DateOnly.FromDateTime(dateTimePicker2.Value);
+    if (start > end)
+      throw new InvalidPeriodException(start, end);
 
-    await _ratesRepository.InitializeAsync();
-    _repositoryInitialized = true;
+    int? id = comboBox1.SelectedValue is int selectedId && selectedId != 0
+    ? selectedId
+    : null;
+
+    var rates = await _ratesRepository.getExchangeRate(start, end, id);
+    // BnmClient.GetCurrencies();
+    dataGridView1.DataSource = rates;
+    recordsStatusLabel.Text = $"Записей: {rates.Count}";
+    emptyStateLabel.Visible = rates.Count == 0;
+
+    if (emptyStateLabel.Visible)
+      emptyStateLabel.BringToFront();
   }
 
-  private async Task RefreshCurrenciesAsync()
+  private async Task UpdateCurrencies(int selectedId = 0)
   {
     var currencies = await _ratesRepository.getCurrencies();
-    var choices = new List<CurrencyChoice>
+
+    var items = new List<Currency>
     {
-      new("Все валюты", null)
+        new() { Id = 0, Code = "Все валюты", Name = "" }
     };
-    choices.AddRange(currencies
-      .OrderBy(currency => currency.Code, StringComparer.Ordinal)
-      .Select(currency => new CurrencyChoice(currency.Code, currency.Id)));
+    items.AddRange(currencies);
 
-    currencyBox.DataSource = null;
-    currencyBox.DisplayMember = nameof(CurrencyChoice.Text);
-    currencyBox.DataSource = choices;
-    currencyBox.SelectedIndex = 0;
+    comboBox1.DataSource = null;
+    comboBox1.DisplayMember = nameof(Currency.Code);
+    comboBox1.ValueMember = nameof(Currency.Id);
+    comboBox1.DataSource = items;
+    comboBox1.SelectedValue = items.Any(c => c.Id == selectedId)
+        ? selectedId
+        : 0;
   }
 
-  private async Task RefreshDatabaseRangeAsync()
+  private async Task UpdateDatabaseDateRange()
   {
-    var rates = await _ratesRepository.getExchangeRate(DateOnly.MinValue, DateOnly.MaxValue);
-    databaseLabel.Text = rates.Count == 0
-      ? "Данные в базе: нет"
-      : $"Даты в базе: {rates.Min(rate => rate.Date):dd.MM.yyyy} — {rates.Max(rate => rate.Date):dd.MM.yyyy}";
+    var allRates = await _ratesRepository.getExchangeRate(DateOnly.MinValue, DateOnly.MaxValue);
+    dateRangeStatusLabel.Text = allRates.Count == 0
+      ? "Даты в базе: нет данных"
+      : $"Даты в базе: {allRates.Min(rate => rate.Date):dd.MM.yyyy} — {allRates.Max(rate => rate.Date):dd.MM.yyyy}";
   }
 
-  private void SetBusy(bool isBusy)
+  private void SetLoading(bool isLoading)
   {
-    dateFrom.Enabled = !isBusy;
-    dateTo.Enabled = !isBusy;
-    currencyBox.Enabled = !isBusy;
-    showButton.Enabled = !isBusy;
-    monthButton.Enabled = !isBusy;
+    dateTimePicker1.Enabled = !isLoading;
+    dateTimePicker2.Enabled = !isLoading;
+    comboBox1.Enabled = !isLoading;
+    button1.Enabled = !isLoading;
+    button2.Enabled = !isLoading;
+    loadProgressBar.Visible = isLoading;
+
+    if (isLoading)
+      dateRangeStatusLabel.Text = "Загрузка курсов...";
   }
-
-  private sealed record CurrencyChoice(string Text, int? Id);
-
-  private sealed record RateGridRow(
-    DateOnly Date,
-    string Code,
-    string Name,
-    int Nominal,
-    decimal Rate);
 }
+

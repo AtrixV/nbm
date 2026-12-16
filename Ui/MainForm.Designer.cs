@@ -1,213 +1,214 @@
-using System.Drawing;
-using System.Windows.Forms;
-
-public partial class MainForm
+partial class MainForm
 {
-  private DateTimePicker dateFrom = null!;
-  private DateTimePicker dateTo = null!;
-  private ComboBox currencyBox = null!;
-  private Button showButton = null!;
-  private Button monthButton = null!;
-  private DataGridView ratesGrid = null!;
-  private Label emptyStateLabel = null!;
-  private ToolStripStatusLabel recordsLabel = null!;
-  private ToolStripStatusLabel databaseLabel = null!;
-  private ToolStripProgressBar progressBar = null!;
+    /// <summary>
+    ///  Required designer variable.
+    /// </summary>
+    private System.ComponentModel.IContainer? components = null;
 
-  private void InitializeComponent()
-  {
-    dateFrom = CreateDatePicker();
-    dateTo = CreateDatePicker();
-    currencyBox = new ComboBox
+    /// <summary>
+    ///  Clean up any resources being used.
+    /// </summary>
+    /// <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
+    protected override void Dispose(bool disposing)
     {
-      DropDownStyle = ComboBoxStyle.DropDownList,
-      Dock = DockStyle.Bottom
-    };
+        if (disposing && (components != null))
+        {
+            components.Dispose();
+        }
+        base.Dispose(disposing);
+    }
 
-    showButton = new Button
-    {
-      Text = "Показать",
-      Width = 120,
-      Height = 30,
-      Anchor = AnchorStyles.Left | AnchorStyles.Bottom
-    };
-    showButton.Click += ShowButton_Click;
+    #region Windows Form Designer generated code
 
-    monthButton = new Button
+    /// <summary>
+    ///  Required method for Designer support - do not modify
+    ///  the contents of this method with the code editor.
+    /// </summary>
+    private void InitializeComponent()
     {
-      Text = "Загрузить за месяц",
-      Width = 155,
-      Height = 30,
-      Anchor = AnchorStyles.Left | AnchorStyles.Bottom
-    };
-    monthButton.Click += MonthButton_Click;
+        this.dataGridView1 = new System.Windows.Forms.DataGridView();
+        this.emptyStateLabel = new System.Windows.Forms.Label();
+        this.groupBox1 = new System.Windows.Forms.GroupBox();
+        this.button2 = new System.Windows.Forms.Button();
+        this.button1 = new System.Windows.Forms.Button();
+        this.label1 = new System.Windows.Forms.Label();
+        this.dateTimePicker1 = new System.Windows.Forms.DateTimePicker();
+        this.label2 = new System.Windows.Forms.Label();
+        this.dateTimePicker2 = new System.Windows.Forms.DateTimePicker();
+        this.label3 = new System.Windows.Forms.Label();
+        this.comboBox1 = new System.Windows.Forms.ComboBox();
+        this.statusStrip1 = new System.Windows.Forms.StatusStrip();
+        this.recordsStatusLabel = new System.Windows.Forms.ToolStripStatusLabel();
+        this.dateRangeStatusLabel = new System.Windows.Forms.ToolStripStatusLabel();
+        this.loadProgressBar = new System.Windows.Forms.ToolStripProgressBar();
+        ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).BeginInit();
+        this.groupBox1.SuspendLayout();
+        this.SuspendLayout();
+        //
+        // dataGridView1
+        //
+        this.dataGridView1.AllowUserToAddRows = false;
+        this.dataGridView1.AllowUserToDeleteRows = true;
+        this.dataGridView1.Anchor = System.Windows.Forms.AnchorStyles.Top |
+            System.Windows.Forms.AnchorStyles.Bottom |
+            System.Windows.Forms.AnchorStyles.Left |
+            System.Windows.Forms.AnchorStyles.Right;
+        this.dataGridView1.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+        this.dataGridView1.Location = new System.Drawing.Point(12, 58);
+        this.dataGridView1.ReadOnly = true;
+        this.dataGridView1.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
+        this.dataGridView1.Size = new System.Drawing.Size(776, 380);
+        this.dataGridView1.TabIndex = 10;
+        //
+        // emptyStateLabel
+        //
+        this.emptyStateLabel.Anchor = this.dataGridView1.Anchor;
+        this.emptyStateLabel.BackColor = System.Drawing.SystemColors.Window;
+        this.emptyStateLabel.Location = this.dataGridView1.Location;
+        this.emptyStateLabel.Size = this.dataGridView1.Size;
+        this.emptyStateLabel.Text = "Нет данных за выбранный период. Нажмите «Загрузить за месяц».";
+        this.emptyStateLabel.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+        this.emptyStateLabel.Visible = false;
+        //
+        // groupBox1
+        //
+        this.groupBox1.Controls.Add(this.button2);
+        this.groupBox1.Controls.Add(this.button1);
+        this.groupBox1.Controls.Add(this.label1);
+        this.groupBox1.Controls.Add(this.dateTimePicker1);
+        this.groupBox1.Controls.Add(this.label2);
+        this.groupBox1.Controls.Add(this.dateTimePicker2);
+        this.groupBox1.Controls.Add(this.label3);
+        this.groupBox1.Controls.Add(this.comboBox1);
+        this.groupBox1.Location = new System.Drawing.Point(12, 2);
+        this.groupBox1.Size = new System.Drawing.Size(776, 50);
+        this.groupBox1.TabIndex = 9;
+        this.groupBox1.TabStop = false;
+        this.groupBox1.Text = "Фильтр";
+        //
+        // button2
+        //
+        this.button2.Location = new System.Drawing.Point(619, 15);
+        this.button2.Size = new System.Drawing.Size(139, 30);
+        this.button2.TabIndex = 9;
+        this.button2.Text = "Загрузить за месяц";
+        this.button2.UseVisualStyleBackColor = true;
+        //
+        // button1
+        //
+        this.button1.Location = new System.Drawing.Point(487, 15);
+        this.button1.Size = new System.Drawing.Size(100, 30);
+        this.button1.TabIndex = 9;
+        this.button1.Text = "Показать";
+        this.button1.UseVisualStyleBackColor = true;
+        //
+        // label1
+        //
+        this.label1.AutoSize = true;
+        this.label1.Location = new System.Drawing.Point(2, 22);
+        this.label1.Size = new System.Drawing.Size(46, 16);
+        this.label1.TabIndex = 3;
+        this.label1.Text = "Дата с:";
+        //
+        // dateTimePicker1
+        //
+        this.dateTimePicker1.CustomFormat = "dd.MM.yyyy";
+        this.dateTimePicker1.Format = System.Windows.Forms.DateTimePickerFormat.Custom;
+        this.dateTimePicker1.Location = new System.Drawing.Point(54, 15);
+        this.dateTimePicker1.Size = new System.Drawing.Size(105, 30);
+        this.dateTimePicker1.TabIndex = 5;
+        //
+        // label2
+        //
+        this.label2.AutoSize = true;
+        this.label2.Location = new System.Drawing.Point(165, 22);
+        this.label2.Size = new System.Drawing.Size(21, 16);
+        this.label2.TabIndex = 6;
+        this.label2.Text = "по:";
+        //
+        // dateTimePicker2
+        //
+        this.dateTimePicker2.CustomFormat = "dd.MM.yyyy";
+        this.dateTimePicker2.Format = System.Windows.Forms.DateTimePickerFormat.Custom;
+        this.dateTimePicker2.Location = new System.Drawing.Point(192, 15);
+        this.dateTimePicker2.Size = new System.Drawing.Size(105, 31);
+        this.dateTimePicker2.TabIndex = 5;
+        //
+        // label3
+        //
+        this.label3.AutoSize = true;
+        this.label3.Location = new System.Drawing.Point(309, 22);
+        this.label3.Size = new System.Drawing.Size(51, 16);
+        this.label3.TabIndex = 7;
+        this.label3.Text = "Валюта:";
+        //
+        // comboBox1
+        //
+        this.comboBox1.FormattingEnabled = true;
+        this.comboBox1.Location = new System.Drawing.Point(366, 15);
+        this.comboBox1.Size = new System.Drawing.Size(100, 30);
+        this.comboBox1.TabIndex = 8;
+        //
+        // statusStrip1
+        //
+        this.statusStrip1.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
+            this.recordsStatusLabel,
+            this.dateRangeStatusLabel,
+            this.loadProgressBar});
+        this.statusStrip1.Dock = System.Windows.Forms.DockStyle.Bottom;
+        this.statusStrip1.Location = new System.Drawing.Point(0, 443);
+        this.statusStrip1.Size = new System.Drawing.Size(800, 22);
+        this.statusStrip1.TabIndex = 11;
+        //
+        // recordsStatusLabel
+        //
+        this.recordsStatusLabel.Name = "recordsStatusLabel";
+        this.recordsStatusLabel.Text = "Записей: 0";
+        //
+        // dateRangeStatusLabel
+        //
+        this.dateRangeStatusLabel.Name = "dateRangeStatusLabel";
+        this.dateRangeStatusLabel.Spring = true;
+        this.dateRangeStatusLabel.Text = "Даты в базе: проверка...";
+        this.dateRangeStatusLabel.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+        //
+        // loadProgressBar
+        //
+        this.loadProgressBar.Name = "loadProgressBar";
+        this.loadProgressBar.Style = System.Windows.Forms.ProgressBarStyle.Marquee;
+        this.loadProgressBar.MarqueeAnimationSpeed = 30;
+        this.loadProgressBar.Visible = false;
+        this.loadProgressBar.Width = 120;
+        //
+        // MainForm
+        //
+        this.ClientSize = new System.Drawing.Size(800, 465);
+        this.Controls.Add(this.dataGridView1);
+        this.Controls.Add(this.emptyStateLabel);
+        this.Controls.Add(this.groupBox1);
+        this.Controls.Add(this.statusStrip1);
+        ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).EndInit();
+        this.groupBox1.ResumeLayout(false);
+        this.groupBox1.PerformLayout();
+        this.ResumeLayout(false);
+        this.PerformLayout();
+    }
 
-    var filterLayout = new FlowLayoutPanel
-    {
-      Dock = DockStyle.Fill,
-      WrapContents = false,
-      AutoScroll = true,
-      Padding = new Padding(8, 8, 8, 0)
-    };
-    filterLayout.Controls.Add(CreateFilterField("Дата с", dateFrom, 170));
-    filterLayout.Controls.Add(CreateFilterField("Дата по", dateTo, 170));
-    filterLayout.Controls.Add(CreateFilterField("Валюта", currencyBox, 190));
-    filterLayout.Controls.Add(showButton);
-    filterLayout.Controls.Add(monthButton);
-    showButton.Margin = new Padding(10, 28, 8, 0);
-    monthButton.Margin = new Padding(4, 28, 8, 0);
+    #endregion
 
-    var filterGroup = new GroupBox
-    {
-      Text = "Фильтр",
-      Dock = DockStyle.Fill
-    };
-    filterGroup.Controls.Add(filterLayout);
-
-    ratesGrid = new DataGridView
-    {
-      Dock = DockStyle.Fill,
-      AllowUserToAddRows = false,
-      AllowUserToDeleteRows = false,
-      AutoGenerateColumns = false,
-      AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill,
-      BackgroundColor = SystemColors.Window,
-      BorderStyle = BorderStyle.None,
-      MultiSelect = false,
-      ReadOnly = true,
-      RowHeadersVisible = false,
-      SelectionMode = DataGridViewSelectionMode.FullRowSelect
-    };
-    ratesGrid.Columns.Add(new DataGridViewTextBoxColumn
-    {
-      Name = "Date",
-      HeaderText = "Дата",
-      DataPropertyName = nameof(RateGridRow.Date),
-      FillWeight = 16,
-      DefaultCellStyle = new DataGridViewCellStyle { Format = "dd.MM.yyyy" }
-    });
-    ratesGrid.Columns.Add(new DataGridViewTextBoxColumn
-    {
-      Name = "Code",
-      HeaderText = "Код",
-      DataPropertyName = nameof(RateGridRow.Code),
-      FillWeight = 14
-    });
-    ratesGrid.Columns.Add(new DataGridViewTextBoxColumn
-    {
-      Name = "Name",
-      HeaderText = "Название",
-      DataPropertyName = nameof(RateGridRow.Name),
-      FillWeight = 34
-    });
-    ratesGrid.Columns.Add(new DataGridViewTextBoxColumn
-    {
-      Name = "Nominal",
-      HeaderText = "Номинал",
-      DataPropertyName = nameof(RateGridRow.Nominal),
-      FillWeight = 16,
-      DefaultCellStyle = new DataGridViewCellStyle
-      {
-        Alignment = DataGridViewContentAlignment.MiddleRight
-      }
-    });
-    ratesGrid.Columns.Add(new DataGridViewTextBoxColumn
-    {
-      Name = "Rate",
-      HeaderText = "Курс",
-      DataPropertyName = nameof(RateGridRow.Rate),
-      FillWeight = 20,
-      DefaultCellStyle = new DataGridViewCellStyle
-      {
-        Alignment = DataGridViewContentAlignment.MiddleRight,
-        Format = "0.######"
-      }
-    });
-
-    emptyStateLabel = new Label
-    {
-      Dock = DockStyle.Fill,
-      Text = "Нет данных за выбранный период. Нажмите «Загрузить за месяц».",
-      TextAlign = ContentAlignment.MiddleCenter,
-      BackColor = SystemColors.Window,
-      ForeColor = SystemColors.GrayText,
-      Visible = true
-    };
-
-    var gridPanel = new Panel { Dock = DockStyle.Fill };
-    gridPanel.Controls.Add(ratesGrid);
-    gridPanel.Controls.Add(emptyStateLabel);
-    emptyStateLabel.BringToFront();
-
-    recordsLabel = new ToolStripStatusLabel("Записей: 0");
-    databaseLabel = new ToolStripStatusLabel("Данные в базе: проверка...")
-    {
-      Spring = true,
-      TextAlign = ContentAlignment.MiddleLeft
-    };
-    progressBar = new ToolStripProgressBar
-    {
-      Minimum = 0,
-      Maximum = 31,
-      Value = 0,
-      Width = 150,
-      Visible = false
-    };
-
-    var statusStrip = new StatusStrip { Dock = DockStyle.Fill };
-    statusStrip.Items.Add(recordsLabel);
-    statusStrip.Items.Add(databaseLabel);
-    statusStrip.Items.Add(progressBar);
-
-    var layout = new TableLayoutPanel
-    {
-      Dock = DockStyle.Fill,
-      ColumnCount = 1,
-      RowCount = 3
-    };
-    layout.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100));
-    layout.RowStyles.Add(new RowStyle(SizeType.Absolute, 112));
-    layout.RowStyles.Add(new RowStyle(SizeType.Percent, 100));
-    layout.RowStyles.Add(new RowStyle(SizeType.Absolute, 26));
-    layout.Controls.Add(filterGroup, 0, 0);
-    layout.Controls.Add(gridPanel, 0, 1);
-    layout.Controls.Add(statusStrip, 0, 2);
-
-    AutoScaleMode = AutoScaleMode.Font;
-    ClientSize = new Size(1000, 620);
-    MinimumSize = new Size(900, 500);
-    StartPosition = FormStartPosition.CenterScreen;
-    Text = "Курсы валют НБМ";
-    Controls.Add(layout);
-    Load += MainForm_Load;
-  }
-
-  private static DateTimePicker CreateDatePicker()
-  {
-    return new DateTimePicker
-    {
-      Dock = DockStyle.Bottom,
-      Format = DateTimePickerFormat.Custom,
-      CustomFormat = "dd.MM.yyyy",
-      Value = DateTime.Today
-    };
-  }
-
-  private static Panel CreateFilterField(string labelText, Control control, int width)
-  {
-    var field = new Panel
-    {
-      Width = width,
-      Height = 68,
-      Margin = new Padding(4, 0, 4, 0)
-    };
-    field.Controls.Add(new Label
-    {
-      Text = labelText,
-      Dock = DockStyle.Top,
-      Height = 24
-    });
-    field.Controls.Add(control);
-    return field;
-  }
+    private System.Windows.Forms.Label label1;
+    private System.Windows.Forms.DateTimePicker dateTimePicker1;
+    private System.Windows.Forms.Label label2;
+    private System.Windows.Forms.DateTimePicker dateTimePicker2;
+    private System.Windows.Forms.Label label3;
+    private System.Windows.Forms.ComboBox comboBox1;
+    private System.Windows.Forms.GroupBox groupBox1;
+    private System.Windows.Forms.Button button1;
+    private System.Windows.Forms.Button button2;
+    private System.Windows.Forms.DataGridView dataGridView1;
+    private Label emptyStateLabel;
+    private System.Windows.Forms.StatusStrip statusStrip1;
+    private System.Windows.Forms.ToolStripStatusLabel recordsStatusLabel;
+    private System.Windows.Forms.ToolStripStatusLabel dateRangeStatusLabel;
+    private System.Windows.Forms.ToolStripProgressBar loadProgressBar;
 }
