@@ -63,11 +63,11 @@ public class BnmClient
       {
         if (properties.Name == "CharCode")
         {
-          newRate.CurrencyCode = properties.InnerText;
+          newRate.Currency.Code = properties.InnerText;
         }
         if (properties.Name == "Name")
         {
-          newRate.CurrencyName = properties.InnerText;
+          newRate.Currency.Name = properties.InnerText;
         }
         if (properties.Name == "Value")
         {
@@ -95,11 +95,7 @@ public class BnmClient
     foreach (var item in toodayCources)
     {
       currencies.Add(
-        new Currency
-        {
-          Name = item.CurrencyName,
-          Code = item.CurrencyCode
-        }
+        item.Currency
       );
     }
 

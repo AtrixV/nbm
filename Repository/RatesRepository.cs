@@ -82,7 +82,7 @@ public class RatesRepository
       ON CONFLICT (currency_id, date)
       DO NOTHING;
     """;
-    var codes = exchangeRates.Select(x => x.CurrencyCode).ToArray();
+    var codes = exchangeRates.Select(x => x.Currency.Code).ToArray();
     var rates = exchangeRates.Select(x => x.Rate).ToArray();
     var units = exchangeRates.Select(x => x.Nominal).ToArray();
     var dates = exchangeRates.Select(x => x.Date).ToArray();
@@ -193,8 +193,10 @@ public class RatesRepository
       exchangeRates.Add(new ExchangeRate
       {
         Id = reader.GetInt32(0),
-        CurrencyCode = reader.GetString(1),
-        CurrencyName = reader.GetString(2),
+        Currency = new Currency{
+          Code = reader.GetString(1),
+          Name = reader.GetString(2)
+        },
         Nominal = reader.GetInt32(3),
         Rate = reader.GetDecimal(4),
         Date  = DateOnly.FromDateTime(reader.GetDateTime(5))

@@ -25,13 +25,13 @@ public partial class MainForm : Form
         {
           Name = "Code",
           HeaderText = "Код",
-          DataPropertyName = nameof(ExchangeRate.CurrencyCode)
+          DataPropertyName = nameof(ExchangeRate.Currency.Code)
         },
         new DataGridViewTextBoxColumn
         {
           Name = "Name",
           HeaderText = "Название",
-          DataPropertyName = nameof(ExchangeRate.CurrencyName)
+          DataPropertyName = nameof(ExchangeRate.Currency.Name)
         },
         new DataGridViewTextBoxColumn
         {
