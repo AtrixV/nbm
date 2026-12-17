@@ -97,33 +97,41 @@ partial class PostgresqlAddPage
         //
         // textBox5
         //
+        this.textBox5.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
         this.textBox5.Location = new System.Drawing.Point(12, 124);
         this.textBox5.Size = new System.Drawing.Size(200, 22);
         this.textBox5.TabIndex = 4;
         //
         // textBox4
         //
+        this.textBox4.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
         this.textBox4.Location = new System.Drawing.Point(12, 96);
         this.textBox4.Size = new System.Drawing.Size(200, 22);
         this.textBox4.TabIndex = 4;
         //
         // textBox3
         //
+        this.textBox3.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
         this.textBox3.Location = new System.Drawing.Point(12, 68);
         this.textBox3.Size = new System.Drawing.Size(200, 22);
         this.textBox3.TabIndex = 4;
+        this.textBox3.Text = "postgres";
         //
         // textBox2
         //
+        this.textBox2.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
         this.textBox2.Location = new System.Drawing.Point(12, 40);
         this.textBox2.Size = new System.Drawing.Size(200, 22);
         this.textBox2.TabIndex = 4;
+        this.textBox2.Text = "5432";
         //
         // textBox1
         //
+        this.textBox1.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
         this.textBox1.Location = new System.Drawing.Point(12, 12);
         this.textBox1.Size = new System.Drawing.Size(200, 22);
         this.textBox1.TabIndex = 4;
+        this.textBox1.Text = "localhost";
         //
         // panel1
         //
@@ -200,13 +208,14 @@ partial class PostgresqlAddPage
         this.statusStrip1.TabIndex = 3;
         this.statusStrip1.Text = "statusStrip1";
         //
-        // Form1
+        // PostgresqlAddPage
         //
         this.Controls.Add(this.button2);
         this.Controls.Add(this.button1);
         this.Controls.Add(this.panel3);
         this.Controls.Add(this.label2);
         this.Controls.Add(this.statusStrip1);
+        this.Size = new System.Drawing.Size(794, 437);
         this.panel3.ResumeLayout(false);
         this.panel3.PerformLayout();
         this.panel2.ResumeLayout(false);
