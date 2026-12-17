@@ -71,11 +71,11 @@ public class BnmClient
         }
         if (properties.Name == "Value")
         {
-          newRate.Rate = decimal.Parse(properties.InnerText);
+          newRate.Rate = decimal.Parse(properties.InnerText.Trim(), CultureInfo.InvariantCulture);
         }
         if (properties.Name == "Nominal")
         {
-          newRate.Nominal = int.Parse(properties.InnerText);
+          newRate.Nominal = int.Parse(properties.InnerText.Trim(), CultureInfo.InvariantCulture);
         }
       }
       newRate.Date = date;
