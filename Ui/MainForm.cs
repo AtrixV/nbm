@@ -7,7 +7,7 @@ public partial class MainForm : Form
     InitializeComponent();
 
     comboBox1.DisplayMember = "Code";
-    comboBox1.ValueMember = "Id";
+    comboBox1.ValueMember = "Code";
 
     dataGridView1.AutoGenerateColumns = false;
     dataGridView1.Columns.Clear();
@@ -25,13 +25,13 @@ public partial class MainForm : Form
         {
           Name = "Code",
           HeaderText = "Код",
-          DataPropertyName = nameof(ExchangeRate.Currency.Code)
+          DataPropertyName = nameof(ExchangeRate.Code)
         },
         new DataGridViewTextBoxColumn
         {
           Name = "Name",
           HeaderText = "Название",
-          DataPropertyName = nameof(ExchangeRate.Currency.Name)
+          DataPropertyName = nameof(ExchangeRate.Name)
         },
         new DataGridViewTextBoxColumn
         {
@@ -63,9 +63,6 @@ public partial class MainForm : Form
 
     try
     {
-      var newCurr = await BnmClient.GetCurrencies()
-          ?? throw new InvalidOperationException("НБМ не вернул список валют.");
-      await _ratesRepository.pushCurrencyInDB(newCurr);
 
       int loaded = 0;
       int skiped = 0;
@@ -124,7 +121,7 @@ public partial class MainForm : Form
       "Загрузка завершена",
       MessageBoxButtons.OK,
       MessageBoxIcon.Information);
-      var selectedId = comboBox1.SelectedValue is int id ? id : 0;
+      var selectedId = comboBox1.SelectedValue is string code ? code : "Все Валюты";
       await UpdateCurrencies(selectedId);
       await UpdateTableRate();
       await UpdateDatabaseDateRange();
@@ -208,11 +205,11 @@ public partial class MainForm : Form
     if (start > end)
       throw new InvalidPeriodException(start, end);
 
-    int? id = comboBox1.SelectedValue is int selectedId && selectedId != 0
-    ? selectedId
+    string? code = comboBox1.SelectedValue is string selectedCode && selectedCode != "Все Валюты"
+    ? selectedCode
     : null;
 
-    var rates = await _ratesRepository.getExchangeRate(start, end, id);
+    var rates = await _ratesRepository.getExchangeRate(start, end, code);
     // BnmClient.GetCurrencies();
     dataGridView1.DataSource = rates;
     recordsStatusLabel.Text = $"Записей: {rates.Count}";
@@ -222,23 +219,19 @@ public partial class MainForm : Form
       emptyStateLabel.BringToFront();
   }
 
-  private async Task UpdateCurrencies(int selectedId = 0)
+  private async Task UpdateCurrencies(string selectedCode = "Все Валюты")
   {
     var currencies = await _ratesRepository.getCurrencies();
 
-    var items = new List<Currency>
+    var items = new List<string>
     {
-        new() { Id = 0, Code = "Все валюты", Name = "" }
+        "Все Валюты"
     };
     items.AddRange(currencies);
 
     comboBox1.DataSource = null;
-    comboBox1.DisplayMember = nameof(Currency.Code);
-    comboBox1.ValueMember = nameof(Currency.Id);
     comboBox1.DataSource = items;
-    comboBox1.SelectedValue = items.Any(c => c.Id == selectedId)
-        ? selectedId
-        : 0;
+    comboBox1.SelectedValue = selectedCode;
   }
 
   

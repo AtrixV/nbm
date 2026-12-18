@@ -10,12 +10,6 @@ public class RatesRepository
     _dataBase = dataBase;
   }
 
-  public async Task pushCurrencyInDB(List<Currency> currencies)
-  {
-    await _dataBase.Currencys.AddRangeAsync(currencies);
-    await _dataBase.SaveChangesAsync();
-  }
-
   public async Task pushRateInDB(List<ExchangeRate> exchangeRates)
   {
     await _dataBase.ExchangeRates.AddRangeAsync(exchangeRates);
@@ -29,20 +23,19 @@ public class RatesRepository
     return dates.ToHashSet();
   }
 
-  public async Task<List<Currency>> getCurrencies()
+  public async Task<List<string>> getCurrencies()
   {
-    var currencies = await _dataBase.Currencys.OrderBy(c => c.Code).ToListAsync();
+    var currencies = await _dataBase.ExchangeRates.Select(r => r.Code).Distinct().OrderBy(code => code).ToListAsync();
     return currencies;
   }
 
-  public async Task<List<ExchangeRate>> getExchangeRate(DateOnly start, DateOnly end, int? id = null)
+  public async Task<List<ExchangeRate>> getExchangeRate(DateOnly start, DateOnly end, string? code = null)
   {
 
     var exchangeRates = await _dataBase.ExchangeRates
-    .Include(r => r.Currency)
-    .Where(r => (r.Date >= start && r.Date <= end) && (id == null || r.CurrencyID == id))
+    .Where(r => (r.Date >= start && r.Date <= end) && (code == null || r.Code == code))
     .OrderBy(r => r.Date)
-    .ThenBy(r => r.Currency.Code)
+    .ThenBy(r => r.Code)
     .ToListAsync();
 
     return exchangeRates;

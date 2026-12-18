@@ -21,7 +21,7 @@ namespace CurrancyApp.Migrations
 
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
 
-            modelBuilder.Entity("Currency", b =>
+            modelBuilder.Entity("ExchangeRate", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -33,28 +33,12 @@ namespace CurrancyApp.Migrations
                         .IsRequired()
                         .HasColumnType("text");
 
+                    b.Property<DateOnly>("Date")
+                        .HasColumnType("date");
+
                     b.Property<string>("Name")
                         .IsRequired()
                         .HasColumnType("text");
-
-                    b.HasKey("Id");
-
-                    b.ToTable("Currencys");
-                });
-
-            modelBuilder.Entity("ExchangeRate", b =>
-                {
-                    b.Property<int>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("integer");
-
-                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
-
-                    b.Property<int>("CurrencyID")
-                        .HasColumnType("integer");
-
-                    b.Property<DateOnly>("Date")
-                        .HasColumnType("date");
 
                     b.Property<int>("Nominal")
                         .HasColumnType("integer");
@@ -64,20 +48,7 @@ namespace CurrancyApp.Migrations
 
                     b.HasKey("Id");
 
-                    b.HasIndex("CurrencyID");
-
                     b.ToTable("ExchangeRates");
-                });
-
-            modelBuilder.Entity("ExchangeRate", b =>
-                {
-                    b.HasOne("Currency", "Currency")
-                        .WithMany()
-                        .HasForeignKey("CurrencyID")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.Navigation("Currency");
                 });
 #pragma warning restore 612, 618
         }

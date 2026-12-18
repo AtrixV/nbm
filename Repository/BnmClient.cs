@@ -52,11 +52,11 @@ public class BnmClient
       {
         if (properties.Name == "CharCode")
         {
-          newRate.Currency.Code = properties.InnerText;
+          newRate.Code = properties.InnerText;
         }
         if (properties.Name == "Name")
         {
-          newRate.Currency.Name = properties.InnerText;
+          newRate.Name = properties.InnerText;
         }
         if (properties.Name == "Value")
         {
@@ -71,23 +71,5 @@ public class BnmClient
       ExchangeRates.Add(newRate);
     }
     return ExchangeRates;
-  }
-
-  
-  public static async Task<List<Currency>?> GetCurrencies()
-  {
-    var toodayCources = await getRates(DateOnly.FromDateTime(DateTime.Now));
-
-    var currencies = new List<Currency>();
-    if (toodayCources == null) return null;
-
-    foreach (var item in toodayCources)
-    {
-      currencies.Add(
-        item.Currency
-      );
-    }
-
-    return currencies;
   }
 }

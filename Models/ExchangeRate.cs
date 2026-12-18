@@ -5,7 +5,6 @@ public class ExchangeRate
   public int Nominal { get; set; }
   public DateOnly Date { get; set; }
 
-  public int CurrencyID { get; set; }
-  public Currency Currency { get; set; } = new Currency();
-
+  public string Code { get; set; } = "";
+  public string Name { get; set; } = "";
 }
