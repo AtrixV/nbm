@@ -10,29 +10,6 @@ public class RatesRepository
     _dataBase = dataBase;
   }
 
-  // public async Task InitializeAsync()
-  // {
-  //   const string sql = """
-  //     CREATE TABLE IF NOT EXISTS currencies(
-  //       id INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
-  //       code VARCHAR(3) NOT NULL UNIQUE,
-  //       name VARCHAR(100) NOT NULL
-  //     );
-  //     CREATE TABLE IF NOT EXISTS exchange_rates(
-  //       id INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
-  //       currency_id INTEGER NOT NULL REFERENCES currencies(id),
-  //       rate NUMERIC(18, 6) NOT NULL,
-  //       unit INTEGER NOT NULL,
-  //       date DATE NOT NULL,
-  //       UNIQUE(currency_id, date)
-  //     );
-  //   """;
-
-
-  //   await using var command = _dataSource.CreateCommand(sql);
-  //   await command.ExecuteNonQueryAsync();
-  // }
-
   public async Task pushCurrencyInDB(List<Currency> currencies)
   {
     await _dataBase.Currencys.AddRangeAsync(currencies);

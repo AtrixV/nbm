@@ -12,7 +12,7 @@ internal static class Program
   {
     var basepath = AppContext.BaseDirectory;
     string appSettingsFilePath = Path.Combine(basepath,"appsettings.json");
-    Env.Load();
+
     if (!File.Exists(appSettingsFilePath) || string.IsNullOrWhiteSpace(File.ReadAllText(appSettingsFilePath)))
     {
       File.WriteAllText(appSettingsFilePath, "{}");
@@ -40,10 +40,10 @@ internal static class Program
 
     ApplicationConfiguration.Initialize();
 
-    var optionsBuilder = new DbContextOptionsBuilder<ApplicationContext>();
-    var options = optionsBuilder.UseNpgsql(connectionString).Options;
+    var options = DatabaseConfigeration.CreateOptions(DatabaseProvider.PostgreSQL, connectionString);
 
     await using var database = new ApplicationContext(options);
+    await database.Database.MigrateAsync();
     var ratesRepository = new RatesRepository(database);
 
 

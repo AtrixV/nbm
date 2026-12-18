@@ -9,9 +9,4 @@ public class ApplicationContext : DbContext
   {
     Database.EnsureCreated();
   }
-
-  protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
-  {
-    optionsBuilder.UseNpgsql();
-  }
 }
