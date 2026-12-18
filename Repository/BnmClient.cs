@@ -1,16 +1,5 @@
-using System.Data.Common;
 using System.Globalization;
-using System.Net.Http;
-using System.Runtime.CompilerServices;
-using System.Text;
-using System.Text.RegularExpressions;
 using System.Xml;
-using System.Xml.Linq;
-using HtmlAgilityPack;
-using Microsoft.VisualBasic;
-using Npgsql;
-using NpgsqlTypes;
-using HtmlDocument = HtmlAgilityPack.HtmlDocument;
 
 
 public class BnmClient

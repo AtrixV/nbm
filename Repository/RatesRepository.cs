@@ -1,5 +1,7 @@
 using Npgsql;
 using NpgsqlTypes;
+using Microsoft.EntityFrameworkCore;
+using Npgsql.EntityFrameworkCore.PostgreSQL;
 
 public class RatesRepository
 {
