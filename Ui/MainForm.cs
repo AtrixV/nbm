@@ -180,7 +180,7 @@ public partial class MainForm : Form
   {
     try
     {
-      await _ratesRepository.InitializeAsync();
+      // await _ratesRepository.InitializeAsync();
       await UpdateCurrencies();
       await UpdateTableRate();
       await UpdateDatabaseDateRange();

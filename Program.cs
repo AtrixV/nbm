@@ -3,11 +3,12 @@ using DotNetEnv;
 using Npgsql;
 using Microsoft.Extensions.Configuration;
 using System.Text.Json;
+using Microsoft.EntityFrameworkCore;
 
 internal static class Program
 {
   // [STAThread]
-  private static void Main()
+  private static async Task Main()
   {
     var basepath = AppContext.BaseDirectory;
     string appSettingsFilePath = Path.Combine(basepath,"appsettings.json");
@@ -24,11 +25,11 @@ internal static class Program
     
 
     string? connectionString = config.GetConnectionString("DefaultConnection");;
-    string? database = config.GetConnectionString("Database");
+    string? dataBaseName = config.GetConnectionString("Database");
     // string? username = config["DatabaseSettings:Username"];
 
     if (string.IsNullOrEmpty(connectionString) || 
-    string.IsNullOrEmpty(database) || (database is "postgres" or "sqlite"))
+    string.IsNullOrEmpty(dataBaseName) || (dataBaseName is "postgres" or "sqlite"))
     {
       
     }
@@ -39,10 +40,13 @@ internal static class Program
 
     ApplicationConfiguration.Initialize();
 
-    using var dataSource = NpgsqlDataSource.Create(connectionString);
-    var ratesRepository = new RatesRepository(dataSource);
+    var optionsBuilder = new DbContextOptionsBuilder<ApplicationContext>();
+    var options = optionsBuilder.UseNpgsql(connectionString).Options;
 
-    
+    await using var database = new ApplicationContext(options);
+    var ratesRepository = new RatesRepository(database);
+
+
     Application.Run(new MainForm(ratesRepository));
   }
 }
