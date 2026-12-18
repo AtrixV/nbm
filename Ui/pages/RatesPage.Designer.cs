@@ -135,7 +135,7 @@ partial class RatesPage
     this.dateTimePicker2.Location = new System.Drawing.Point(192, 15);
     this.dateTimePicker2.Size = new System.Drawing.Size(105, 31);
     this.dateTimePicker2.TabIndex = 5;
-    this.dateTimePicker2.ValueChanged += this.dateTimePicker2_ValueChanged;
+
     //
     // label3
     //

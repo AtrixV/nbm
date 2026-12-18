@@ -9,11 +9,6 @@ public partial class RatesPage : UserControl
   {
     _ratesRepository = ratesRepository;
     InitializeComponent();
-  }
-
-  private void dateTimePicker2_ValueChanged(object? sender, System.EventArgs e)
-  {
-    InitializeComponent();
 
     comboBox1.DisplayMember = "Code";
     comboBox1.ValueMember = "Code";
