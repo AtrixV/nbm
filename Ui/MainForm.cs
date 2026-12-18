@@ -1,5 +1,7 @@
 using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Infrastructure;
 using Microsoft.Extensions.Configuration;
+
 
 public partial class MainForm : Form
 {
@@ -191,26 +193,30 @@ public partial class MainForm : Form
         .Build();
 
 
+
     string? connectionString = config.GetConnectionString("DefaultConnection"); ;
-    string? dataBaseName = config.GetConnectionString("Database");
+    DatabaseProvider? dataBaseName = Enum.Parse<DatabaseProvider>(
+    config["DatabaseProvider"]!);
     // string? username = config["DatabaseSettings:Username"];
 
     if (string.IsNullOrEmpty(connectionString) ||
-    string.IsNullOrEmpty(dataBaseName) || !(dataBaseName is "PostgreSQL" or "Sqlite"))
+    !(dataBaseName is DatabaseProvider.PostgreSQL or DatabaseProvider.SQLite))
     {
       NavigateTo(new StarterPage());
 
     }
 
-    if (string.IsNullOrEmpty(connectionString))
-    {
-    }
-
     var options = DatabaseConfigeration.CreateOptions(DatabaseProvider.PostgreSQL, connectionString);
 
-    await using var database = new ApplicationContext(options);
-    await database.Database.MigrateAsync();
-    this.ratesRepository = new RatesRepository(database);
+    IDbContextFactory<ApplicationContext> factory =
+    new PooledDbContextFactory<ApplicationContext>(options);
+    await using (var db = await factory.CreateDbContextAsync())
+    {
+      await db.Database.MigrateAsync();
+    }
+
+    
+    this.ratesRepository = new RatesRepository(factory);
 
 
     try

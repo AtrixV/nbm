@@ -2,37 +2,41 @@ using Microsoft.EntityFrameworkCore;
 
 public class RatesRepository
 {
-  private readonly ApplicationContext _dataBase;
+  private readonly IDbContextFactory<ApplicationContext> _factory;
 
   
-  public RatesRepository(ApplicationContext dataBase)
+  public RatesRepository(IDbContextFactory<ApplicationContext> factory)
   {
-    _dataBase = dataBase;
+    
+    _factory = factory;
   }
 
   public async Task pushRateInDB(List<ExchangeRate> exchangeRates)
   {
-    await _dataBase.ExchangeRates.AddRangeAsync(exchangeRates);
-    await _dataBase.SaveChangesAsync();
+    await using var db = await _factory.CreateDbContextAsync();
+    await db.ExchangeRates.AddRangeAsync(exchangeRates);
+    await db.SaveChangesAsync();
   }
 
   public async Task<HashSet<DateOnly>> GetRateDates(DateOnly start, DateOnly end)
   {
-    var dates = await _dataBase.ExchangeRates.Where(r => r.Date>= start && r.Date<= end).Select(r => r.Date).Distinct().ToListAsync();
+    await using var db = await _factory.CreateDbContextAsync();
+    var dates = await db.ExchangeRates.Where(r => r.Date>= start && r.Date<= end).Select(r => r.Date).Distinct().ToListAsync();
 
     return dates.ToHashSet();
   }
 
   public async Task<List<string>> getCurrencies()
   {
-    var currencies = await _dataBase.ExchangeRates.Select(r => r.Code).Distinct().OrderBy(code => code).ToListAsync();
+    await using var db = await _factory.CreateDbContextAsync();
+    var currencies = await db.ExchangeRates.Select(r => r.Code).Distinct().OrderBy(code => code).ToListAsync();
     return currencies;
   }
 
   public async Task<List<ExchangeRate>> getExchangeRate(DateOnly start, DateOnly end, string? code = null)
   {
-
-    var exchangeRates = await _dataBase.ExchangeRates
+    await using var db = await _factory.CreateDbContextAsync();
+    var exchangeRates = await db.ExchangeRates
     .Where(r => (r.Date >= start && r.Date <= end) && (code == null || r.Code == code))
     .OrderBy(r => r.Date)
     .ThenBy(r => r.Code)
