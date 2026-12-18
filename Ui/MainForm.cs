@@ -1,9 +1,11 @@
+using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Configuration;
+
 public partial class MainForm : Form
 {
-  private readonly RatesRepository _ratesRepository;
+  private RatesRepository? ratesRepository;
 
-  public MainForm(RatesRepository ratesRepository){
-    _ratesRepository = ratesRepository;
+  public MainForm(){
     InitializeComponent();
 
     comboBox1.DisplayMember = "Code";
@@ -71,7 +73,7 @@ public partial class MainForm : Form
       var endDate = DateOnly.FromDateTime(DateTime.Now);
       var startDate = endDate.AddDays(-29);
 
-      HashSet<DateOnly> haveDates = await _ratesRepository.GetRateDates(startDate, endDate);
+      HashSet<DateOnly> haveDates = await ratesRepository.GetRateDates(startDate, endDate);
 
       for (var currDate = startDate; currDate <= endDate; currDate = currDate.AddDays(1))
       {
@@ -85,7 +87,7 @@ public partial class MainForm : Form
 
           var newRates = await BnmClient.getRates(currDate)
             ?? throw new NoHaveDataException(currDate);
-          await _ratesRepository.pushRateInDB(
+          await ratesRepository.pushRateInDB(
               newRates
             );
           loaded++;
@@ -175,6 +177,41 @@ public partial class MainForm : Form
 
   private async void MainForm_Load(object? sender, EventArgs e)
   {
+    var basepath = AppContext.BaseDirectory;
+    string appSettingsFilePath = Path.Combine(basepath, "appsettings.json");
+
+    if (!File.Exists(appSettingsFilePath) || string.IsNullOrWhiteSpace(File.ReadAllText(appSettingsFilePath)))
+    {
+      File.WriteAllText(appSettingsFilePath, "{}");
+    }
+
+    var config = new ConfigurationBuilder()
+        .SetBasePath(Directory.GetCurrentDirectory())
+        .AddJsonFile(appSettingsFilePath, optional: true, reloadOnChange: true)
+        .Build();
+
+
+    string? connectionString = config.GetConnectionString("DefaultConnection"); ;
+    string? dataBaseName = config.GetConnectionString("Database");
+    // string? username = config["DatabaseSettings:Username"];
+
+    if (string.IsNullOrEmpty(connectionString) ||
+    string.IsNullOrEmpty(dataBaseName) || (dataBaseName is "postgres" or "sqlite"))
+    {
+
+    }
+    if (string.IsNullOrEmpty(connectionString))
+    {
+      return;
+    }
+
+    var options = DatabaseConfigeration.CreateOptions(DatabaseProvider.PostgreSQL, connectionString);
+
+    await using var database = new ApplicationContext(options);
+    await database.Database.MigrateAsync();
+    this.ratesRepository = new RatesRepository(database);
+
+
     try
     {
       // await _ratesRepository.InitializeAsync();
@@ -209,7 +246,7 @@ public partial class MainForm : Form
     ? selectedCode
     : null;
 
-    var rates = await _ratesRepository.getExchangeRate(start, end, code);
+    var rates = await ratesRepository.getExchangeRate(start, end, code);
     // BnmClient.GetCurrencies();
     dataGridView1.DataSource = rates;
     recordsStatusLabel.Text = $"Записей: {rates.Count}";
@@ -221,7 +258,7 @@ public partial class MainForm : Form
 
   private async Task UpdateCurrencies(string selectedCode = "Все Валюты")
   {
-    var currencies = await _ratesRepository.getCurrencies();
+    var currencies = await ratesRepository.getCurrencies();
 
     var items = new List<string>
     {
@@ -238,7 +275,7 @@ public partial class MainForm : Form
 
   private async Task UpdateDatabaseDateRange()
   {
-    var allRates = await _ratesRepository.getExchangeRate(DateOnly.MinValue, DateOnly.MaxValue);
+    var allRates = await ratesRepository.getExchangeRate(DateOnly.MinValue, DateOnly.MaxValue);
     dateRangeStatusLabel.Text = allRates.Count == 0
       ? "Даты в базе: нет данных"
       : $"Даты в базе: {allRates.Min(rate => rate.Date):dd.MM.yyyy} — {allRates.Max(rate => rate.Date):dd.MM.yyyy}";

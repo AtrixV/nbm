@@ -10,43 +10,10 @@ internal static class Program
   // [STAThread]
   private static async Task Main()
   {
-    var basepath = AppContext.BaseDirectory;
-    string appSettingsFilePath = Path.Combine(basepath,"appsettings.json");
-
-    if (!File.Exists(appSettingsFilePath) || string.IsNullOrWhiteSpace(File.ReadAllText(appSettingsFilePath)))
-    {
-      File.WriteAllText(appSettingsFilePath, "{}");
-    }
-
-    var config = new ConfigurationBuilder()
-        .SetBasePath(Directory.GetCurrentDirectory())
-        .AddJsonFile(appSettingsFilePath, optional: true, reloadOnChange: true)
-        .Build();
     
-
-    string? connectionString = config.GetConnectionString("DefaultConnection");;
-    string? dataBaseName = config.GetConnectionString("Database");
-    // string? username = config["DatabaseSettings:Username"];
-
-    if (string.IsNullOrEmpty(connectionString) || 
-    string.IsNullOrEmpty(dataBaseName) || (dataBaseName is "postgres" or "sqlite"))
-    {
-      
-    }
-    if (string.IsNullOrEmpty(connectionString))
-    {
-      return;
-    }
 
     ApplicationConfiguration.Initialize();
 
-    var options = DatabaseConfigeration.CreateOptions(DatabaseProvider.PostgreSQL, connectionString);
-
-    await using var database = new ApplicationContext(options);
-    await database.Database.MigrateAsync();
-    var ratesRepository = new RatesRepository(database);
-
-
-    Application.Run(new MainForm(ratesRepository));
+    Application.Run(new MainForm());
   }
 }
