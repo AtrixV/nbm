@@ -196,13 +196,14 @@ public partial class MainForm : Form
     // string? username = config["DatabaseSettings:Username"];
 
     if (string.IsNullOrEmpty(connectionString) ||
-    string.IsNullOrEmpty(dataBaseName) || (dataBaseName is "postgres" or "sqlite"))
+    string.IsNullOrEmpty(dataBaseName) || !(dataBaseName is "PostgreSQL" or "Sqlite"))
     {
+      NavigateTo(new StarterPage());
 
     }
+
     if (string.IsNullOrEmpty(connectionString))
     {
-      return;
     }
 
     var options = DatabaseConfigeration.CreateOptions(DatabaseProvider.PostgreSQL, connectionString);
@@ -292,6 +293,15 @@ public partial class MainForm : Form
 
     if (isLoading)
       dateRangeStatusLabel.Text = "Загрузка курсов...";
+  }
+
+
+  public void NavigateTo(UserControl page)
+  {
+    this.Controls.Clear();
+
+    page.Dock = DockStyle.Fill;
+    this.Controls.Add(page);
   }
 }
 
