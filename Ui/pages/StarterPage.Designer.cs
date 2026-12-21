@@ -40,6 +40,7 @@ partial class StarterPage
         this.button2.TabIndex = 2;
         this.button2.Text = " SQLite";
         this.button2.UseVisualStyleBackColor = true;
+        this.button2.Click += this.button2_Click;
         //
         // button1
         //
@@ -49,6 +50,7 @@ partial class StarterPage
         this.button1.TabIndex = 2;
         this.button1.Text = " PostgreSQL";
         this.button1.UseVisualStyleBackColor = true;
+        this.button1.Click += this.button1_Click;
         //
         // label2
         //
@@ -66,7 +68,7 @@ partial class StarterPage
         this.label1.Location = new System.Drawing.Point(12, 27);
         this.label1.Size = new System.Drawing.Size(624, 40);
         this.label1.TabIndex = 0;
-        this.label1.Text = "Отсутствует подключение к Базе данных";
+        this.label1.Text = " Отсутствует подключение к Базе данных";
         this.label1.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
         //
         // StarterPage

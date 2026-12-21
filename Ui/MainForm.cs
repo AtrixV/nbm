@@ -5,7 +5,7 @@ using Microsoft.Extensions.Configuration;
 
 public partial class MainForm : Form
 {
-  private RatesRepository? ratesRepository;
+  private RatesRepository? ratesRepository {get; set;}
 
   public MainForm(){
     InitializeComponent();
