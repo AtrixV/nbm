@@ -10,46 +10,46 @@ public partial class MainForm : Form
   public MainForm(){
     InitializeComponent();
 
-    comboBox1.DisplayMember = "Code";
-    comboBox1.ValueMember = "Code";
+    // comboBox1.DisplayMember = "Code";
+    // comboBox1.ValueMember = "Code";
 
-    dataGridView1.AutoGenerateColumns = false;
-    dataGridView1.Columns.Clear();
-    dataGridView1.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+    // dataGridView1.AutoGenerateColumns = false;
+    // dataGridView1.Columns.Clear();
+    // dataGridView1.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
 
-    dataGridView1.Columns.AddRange(
-        new DataGridViewTextBoxColumn
-        {
-          Name = "Date",
-          HeaderText = "Дата",
-          DataPropertyName = nameof(ExchangeRate.Date),
-          DefaultCellStyle = new DataGridViewCellStyle { Format = "dd.MM.yyyy" }
-        },
-        new DataGridViewTextBoxColumn
-        {
-          Name = "Code",
-          HeaderText = "Код",
-          DataPropertyName = nameof(ExchangeRate.Code)
-        },
-        new DataGridViewTextBoxColumn
-        {
-          Name = "Name",
-          HeaderText = "Название",
-          DataPropertyName = nameof(ExchangeRate.Name)
-        },
-        new DataGridViewTextBoxColumn
-        {
-          Name = "Nominal",
-          HeaderText = "Номинал",
-          DataPropertyName = nameof(ExchangeRate.Nominal)
-        },
-        new DataGridViewTextBoxColumn
-        {
-          Name = "Rate",
-          HeaderText = "Курс",
-          DataPropertyName = nameof(ExchangeRate.Rate),
-          DefaultCellStyle = new DataGridViewCellStyle { Format = "0.######" }
-        });
+    // dataGridView1.Columns.AddRange(
+    //     new DataGridViewTextBoxColumn
+    //     {
+    //       Name = "Date",
+    //       HeaderText = "Дата",
+    //       DataPropertyName = nameof(ExchangeRate.Date),
+    //       DefaultCellStyle = new DataGridViewCellStyle { Format = "dd.MM.yyyy" }
+    //     },
+    //     new DataGridViewTextBoxColumn
+    //     {
+    //       Name = "Code",
+    //       HeaderText = "Код",
+    //       DataPropertyName = nameof(ExchangeRate.Code)
+    //     },
+    //     new DataGridViewTextBoxColumn
+    //     {
+    //       Name = "Name",
+    //       HeaderText = "Название",
+    //       DataPropertyName = nameof(ExchangeRate.Name)
+    //     },
+    //     new DataGridViewTextBoxColumn
+    //     {
+    //       Name = "Nominal",
+    //       HeaderText = "Номинал",
+    //       DataPropertyName = nameof(ExchangeRate.Nominal)
+    //     },
+    //     new DataGridViewTextBoxColumn
+    //     {
+    //       Name = "Rate",
+    //       HeaderText = "Курс",
+    //       DataPropertyName = nameof(ExchangeRate.Rate),
+    //       DefaultCellStyle = new DataGridViewCellStyle { Format = "0.######" }
+    //     });
 
 
     Load += MainForm_Load;
