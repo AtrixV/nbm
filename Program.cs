@@ -1,23 +1,19 @@
 using System.Windows.Forms;
 using DotNetEnv;
 using Npgsql;
+using Microsoft.Extensions.Configuration;
+using System.Text.Json;
+using Microsoft.EntityFrameworkCore;
 
 internal static class Program
 {
-  [STAThread]
-  private static void Main()
+  // [STAThread]
+  private static async Task Main()
   {
-    Env.Load();
-    string? connectionString = Environment.GetEnvironmentVariable("DB_CONNECTION_STRING");
-    if (string.IsNullOrEmpty(connectionString))
-    {
-      return;
-    }
+    
 
     ApplicationConfiguration.Initialize();
 
-    using var dataSource = NpgsqlDataSource.Create(connectionString);
-    var ratesRepository = new RatesRepository(dataSource);
-    Application.Run(new MainForm(ratesRepository));
+    Application.Run(new MainForm());
   }
 }
