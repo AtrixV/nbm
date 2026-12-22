@@ -26,10 +26,10 @@ partial class SqliteAddPage
   /// </summary>
   private void InitializeComponent()
   {
-    this.button2 = new System.Windows.Forms.Button();
-    this.button1 = new System.Windows.Forms.Button();
+    this.NextButton = new System.Windows.Forms.Button();
+    this.CancelButton = new System.Windows.Forms.Button();
     this.panel3 = new System.Windows.Forms.Panel();
-    this.textBox1 = new System.Windows.Forms.TextBox();
+    this.DbBox = new System.Windows.Forms.TextBox();
     this.label1 = new System.Windows.Forms.Label();
     this.label7 = new System.Windows.Forms.Label();
     this.label2 = new System.Windows.Forms.Label();
@@ -37,38 +37,38 @@ partial class SqliteAddPage
     this.panel3.SuspendLayout();
     this.SuspendLayout();
     //
-    // button2
+    // NextButton
     //
-    this.button2.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
-    this.button2.Location = new System.Drawing.Point(484, 398);
-    this.button2.Size = new System.Drawing.Size(123, 30);
-    this.button2.TabIndex = 7;
-    this.button2.Text = "Подключиться";
-    this.button2.UseVisualStyleBackColor = true;
+    this.NextButton.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
+    this.NextButton.Location = new System.Drawing.Point(563, 392);
+    this.NextButton.Size = new System.Drawing.Size(123, 30);
+    this.NextButton.TabIndex = 7;
+    this.NextButton.Text = "Подключиться";
+    this.NextButton.UseVisualStyleBackColor = true;
     //
-    // button1
+    // CancelButton
     //
-    this.button1.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
-    this.button1.Location = new System.Drawing.Point(619, 398);
-    this.button1.Size = new System.Drawing.Size(90, 30);
-    this.button1.TabIndex = 7;
-    this.button1.Text = "Отмена";
-    this.button1.UseVisualStyleBackColor = true;
+    this.CancelButton.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
+    this.CancelButton.Location = new System.Drawing.Point(698, 392);
+    this.CancelButton.Size = new System.Drawing.Size(90, 30);
+    this.CancelButton.TabIndex = 7;
+    this.CancelButton.Text = "Отмена";
+    this.CancelButton.UseVisualStyleBackColor = true;
     //
     // panel3
     //
-    this.panel3.Controls.Add(this.textBox1);
+    this.panel3.Controls.Add(this.DbBox);
     this.panel3.Controls.Add(this.label1);
     this.panel3.Controls.Add(this.label7);
-    this.panel3.Location = new System.Drawing.Point(193, 177);
+    this.panel3.Location = new System.Drawing.Point(232, 170);
     this.panel3.Size = new System.Drawing.Size(336, 71);
     this.panel3.TabIndex = 6;
     //
-    // textBox1
+    // DbBox
     //
-    this.textBox1.Location = new System.Drawing.Point(124, 12);
-    this.textBox1.Size = new System.Drawing.Size(200, 22);
-    this.textBox1.TabIndex = 4;
+    this.DbBox.Location = new System.Drawing.Point(124, 12);
+    this.DbBox.Size = new System.Drawing.Size(200, 22);
+    this.DbBox.TabIndex = 4;
     //
     // label1
     //
@@ -93,7 +93,7 @@ partial class SqliteAddPage
     this.label2.Cursor = System.Windows.Forms.Cursors.Default;
     this.label2.Font = new System.Drawing.Font("Segoe UI", 18F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point);
     this.label2.Location = new System.Drawing.Point(12, 12);
-    this.label2.Size = new System.Drawing.Size(697, 32);
+    this.label2.Size = new System.Drawing.Size(776, 32);
     this.label2.TabIndex = 1;
     this.label2.Text = "Добавьте Данные для подключения к базе данных SQLite";
     this.label2.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -108,12 +108,12 @@ partial class SqliteAddPage
     //
     // SqliteAddPage
     //
-    this.Controls.Add(this.button2);
-    this.Controls.Add(this.button1);
+    this.Controls.Add(this.NextButton);
+    this.Controls.Add(this.CancelButton);
     this.Controls.Add(this.panel3);
     this.Controls.Add(this.label2);
     this.Controls.Add(this.statusStrip1);
-    this.Size = new System.Drawing.Size(721, 456);
+    this.Size = new System.Drawing.Size(800, 450);
     this.panel3.ResumeLayout(false);
     this.panel3.PerformLayout();
     this.ResumeLayout(false);
@@ -126,8 +126,8 @@ partial class SqliteAddPage
   private System.Windows.Forms.Label label2;
   private System.Windows.Forms.Label label7;
   private System.Windows.Forms.StatusStrip statusStrip1;
-  private System.Windows.Forms.TextBox textBox1;
   private System.Windows.Forms.Panel panel3;
-  private System.Windows.Forms.Button button1;
-  private System.Windows.Forms.Button button2;
+  private System.Windows.Forms.TextBox DbBox;
+  private System.Windows.Forms.Button NextButton;
+  private System.Windows.Forms.Button CancelButton;
 }

@@ -31,11 +31,11 @@ partial class PostgresqlAddPage
         this.panel3 = new System.Windows.Forms.Panel();
         this.label7 = new System.Windows.Forms.Label();
         this.panel2 = new System.Windows.Forms.Panel();
-        this.textBox5 = new System.Windows.Forms.TextBox();
-        this.textBox4 = new System.Windows.Forms.TextBox();
-        this.textBox3 = new System.Windows.Forms.TextBox();
-        this.textBox2 = new System.Windows.Forms.TextBox();
-        this.textBox1 = new System.Windows.Forms.TextBox();
+        this.DbBox = new System.Windows.Forms.TextBox();
+        this.PassBox = new System.Windows.Forms.TextBox();
+        this.UserBox = new System.Windows.Forms.TextBox();
+        this.PortBox = new System.Windows.Forms.TextBox();
+        this.HostBox = new System.Windows.Forms.TextBox();
         this.panel1 = new System.Windows.Forms.Panel();
         this.label6 = new System.Windows.Forms.Label();
         this.label5 = new System.Windows.Forms.Label();
@@ -52,28 +52,30 @@ partial class PostgresqlAddPage
         // button2
         //
         this.button2.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
-        this.button2.Location = new System.Drawing.Point(559, 387);
+        this.button2.Location = new System.Drawing.Point(563, 386);
         this.button2.Size = new System.Drawing.Size(123, 30);
         this.button2.TabIndex = 7;
         this.button2.Text = "Подключиться";
         this.button2.UseVisualStyleBackColor = true;
+        this.button2.Click += this.NextButton_Click;
         //
         // button1
         //
         this.button1.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
-        this.button1.Location = new System.Drawing.Point(694, 387);
+        this.button1.Location = new System.Drawing.Point(698, 386);
         this.button1.Size = new System.Drawing.Size(90, 30);
         this.button1.TabIndex = 7;
         this.button1.Text = "Отмена";
         this.button1.UseVisualStyleBackColor = true;
+        this.button1.Click += this.CancelButton_Click;
         //
         // panel3
         //
         this.panel3.Controls.Add(this.label7);
         this.panel3.Controls.Add(this.panel2);
         this.panel3.Controls.Add(this.panel1);
-        this.panel3.Location = new System.Drawing.Point(219, 99);
-        this.panel3.Size = new System.Drawing.Size(363, 209);
+        this.panel3.Location = new System.Drawing.Point(218, 120);
+        this.panel3.Size = new System.Drawing.Size(360, 210);
         this.panel3.TabIndex = 6;
         //
         // label7
@@ -86,52 +88,52 @@ partial class PostgresqlAddPage
         //
         // panel2
         //
-        this.panel2.Controls.Add(this.textBox5);
-        this.panel2.Controls.Add(this.textBox4);
-        this.panel2.Controls.Add(this.textBox3);
-        this.panel2.Controls.Add(this.textBox2);
-        this.panel2.Controls.Add(this.textBox1);
+        this.panel2.Controls.Add(this.DbBox);
+        this.panel2.Controls.Add(this.PassBox);
+        this.panel2.Controls.Add(this.UserBox);
+        this.panel2.Controls.Add(this.PortBox);
+        this.panel2.Controls.Add(this.HostBox);
         this.panel2.Location = new System.Drawing.Point(128, 12);
         this.panel2.Size = new System.Drawing.Size(224, 162);
         this.panel2.TabIndex = 5;
         //
-        // textBox5
+        // DbBox
         //
-        this.textBox5.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
-        this.textBox5.Location = new System.Drawing.Point(12, 124);
-        this.textBox5.Size = new System.Drawing.Size(200, 22);
-        this.textBox5.TabIndex = 4;
+        this.DbBox.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
+        this.DbBox.Location = new System.Drawing.Point(12, 124);
+        this.DbBox.Size = new System.Drawing.Size(200, 22);
+        this.DbBox.TabIndex = 4;
         //
-        // textBox4
+        // PassBox
         //
-        this.textBox4.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
-        this.textBox4.Location = new System.Drawing.Point(12, 96);
-        this.textBox4.Size = new System.Drawing.Size(200, 22);
-        this.textBox4.TabIndex = 4;
+        this.PassBox.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
+        this.PassBox.Location = new System.Drawing.Point(12, 96);
+        this.PassBox.Size = new System.Drawing.Size(200, 22);
+        this.PassBox.TabIndex = 4;
         //
-        // textBox3
+        // UserBox
         //
-        this.textBox3.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
-        this.textBox3.Location = new System.Drawing.Point(12, 68);
-        this.textBox3.Size = new System.Drawing.Size(200, 22);
-        this.textBox3.TabIndex = 4;
-        this.textBox3.Text = "postgres";
+        this.UserBox.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
+        this.UserBox.Location = new System.Drawing.Point(12, 68);
+        this.UserBox.Size = new System.Drawing.Size(200, 22);
+        this.UserBox.TabIndex = 4;
+        this.UserBox.Text = "postgres";
         //
-        // textBox2
+        // PortBox
         //
-        this.textBox2.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
-        this.textBox2.Location = new System.Drawing.Point(12, 40);
-        this.textBox2.Size = new System.Drawing.Size(200, 22);
-        this.textBox2.TabIndex = 4;
-        this.textBox2.Text = "5432";
+        this.PortBox.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
+        this.PortBox.Location = new System.Drawing.Point(12, 40);
+        this.PortBox.Size = new System.Drawing.Size(200, 22);
+        this.PortBox.TabIndex = 4;
+        this.PortBox.Text = "5432";
         //
-        // textBox1
+        // HostBox
         //
-        this.textBox1.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
-        this.textBox1.Location = new System.Drawing.Point(12, 12);
-        this.textBox1.Size = new System.Drawing.Size(200, 22);
-        this.textBox1.TabIndex = 4;
-        this.textBox1.Text = "localhost";
+        this.HostBox.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
+        this.HostBox.Location = new System.Drawing.Point(12, 12);
+        this.HostBox.Size = new System.Drawing.Size(200, 22);
+        this.HostBox.TabIndex = 4;
+        this.HostBox.Text = "localhost";
         //
         // panel1
         //
@@ -215,7 +217,7 @@ partial class PostgresqlAddPage
         this.Controls.Add(this.panel3);
         this.Controls.Add(this.label2);
         this.Controls.Add(this.statusStrip1);
-        this.Size = new System.Drawing.Size(794, 437);
+        this.Size = new System.Drawing.Size(800, 450);
         this.panel3.ResumeLayout(false);
         this.panel3.PerformLayout();
         this.panel2.ResumeLayout(false);
@@ -235,14 +237,14 @@ partial class PostgresqlAddPage
     private System.Windows.Forms.Label label6;
     private System.Windows.Forms.Label label7;
     private System.Windows.Forms.StatusStrip statusStrip1;
-    private System.Windows.Forms.TextBox textBox1;
     private System.Windows.Forms.Panel panel1;
     private System.Windows.Forms.Panel panel2;
-    private System.Windows.Forms.TextBox textBox2;
-    private System.Windows.Forms.TextBox textBox3;
-    private System.Windows.Forms.TextBox textBox4;
-    private System.Windows.Forms.TextBox textBox5;
     private System.Windows.Forms.Panel panel3;
     private System.Windows.Forms.Button button1;
     private System.Windows.Forms.Button button2;
+    private System.Windows.Forms.TextBox HostBox;
+    private System.Windows.Forms.TextBox PortBox;
+    private System.Windows.Forms.TextBox UserBox;
+    private System.Windows.Forms.TextBox PassBox;
+    private System.Windows.Forms.TextBox DbBox;
 }
