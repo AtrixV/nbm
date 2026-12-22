@@ -7,13 +7,11 @@ public class PageManager : IDisposable
 
   private readonly Dictionary<string, Func<UserControl>> _factories = new();
   private readonly Dictionary<string, UserControl> _pages = new();
-  private readonly Panel _container;
   private readonly MainForm _form;
   private string? currentpage;
 
-  public PageManager(Panel container, MainForm form)
+  public PageManager(MainForm form)
   {
-    _container = container;
     _form = form;
   }
 
@@ -48,12 +46,6 @@ public class PageManager : IDisposable
       _pages.Add(name, page);
       
     }
-
-    // if(page.FindForm() is MainForm mainForm)
-    // {
-    //   mainForm.Controls.Clear();
-    //   mainForm.Controls.Add(page);
-    // }
 
     _form.Controls.Clear();
     _form.Controls.Add(page);

@@ -11,7 +11,7 @@ public partial class MainForm : Form
 
   public MainForm(){
     InitializeComponent();
-    pageManager = new(this.mainpanel, this);
+    pageManager = new(this);
 
     pageManager.Register("Start", () => new StarterPage());
     pageManager.Register("PostgreSQL", () => new PostgresqlAddPage());
