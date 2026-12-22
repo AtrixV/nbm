@@ -10,9 +10,6 @@ public partial class RatesPage : UserControl
     _ratesRepository = ratesRepository;
     InitializeComponent();
 
-    comboBox1.DisplayMember = "Code";
-    comboBox1.ValueMember = "Code";
-
     dataGridView1.AutoGenerateColumns = false;
     dataGridView1.Columns.Clear();
     dataGridView1.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
@@ -121,8 +118,8 @@ public partial class RatesPage : UserControl
       "Загрузка завершена",
       MessageBoxButtons.OK,
       MessageBoxIcon.Information);
-      var selectedId = comboBox1.SelectedValue is string code ? code : "Все Валюты";
-      await UpdateCurrencies(selectedId);
+      var selectedCode = comboBox1.SelectedItem is string code ? code : "Все Валюты";
+      await UpdateCurrencies(selectedCode);
       await UpdateTableRate();
       await UpdateDatabaseDateRange();
 
@@ -206,7 +203,7 @@ public partial class RatesPage : UserControl
     if (start > end)
       throw new InvalidPeriodException(start, end);
 
-    string? code = comboBox1.SelectedValue is string selectedCode && selectedCode != "Все Валюты"
+    string? code = comboBox1.SelectedItem is string selectedCode && selectedCode != "Все Валюты"
     ? selectedCode
     : null;
 
@@ -232,7 +229,7 @@ public partial class RatesPage : UserControl
 
     comboBox1.DataSource = null;
     comboBox1.DataSource = items;
-    comboBox1.SelectedValue = selectedCode;
+    comboBox1.SelectedItem = items.Contains(selectedCode) ? selectedCode : "Все Валюты";
   }
 
 

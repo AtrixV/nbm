@@ -11,7 +11,7 @@ public partial class MainForm : Form
 
   public MainForm(){
     InitializeComponent();
-    pageManager = new(this.mainpanel);
+    pageManager = new(this.mainpanel, this);
 
     pageManager.Register("Start", () => new StarterPage());
     pageManager.Register("PostgreSQL", () => new PostgresqlAddPage());
@@ -58,13 +58,5 @@ public partial class MainForm : Form
 
   }
 
-
-
-
-  private void CenterPanel()
-  {
-    this.mainpanel.Left = (this.ClientSize.Width - this.mainpanel.Width) / 2;
-    this.mainpanel.Top = (this.ClientSize.Height - this.mainpanel.Height) / 2;
-  }
 }
 
