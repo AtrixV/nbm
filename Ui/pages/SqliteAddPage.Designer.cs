@@ -1,3 +1,5 @@
+using Microsoft.VisualBasic;
+
 partial class SqliteAddPage
 {
   /// <summary>
@@ -45,6 +47,7 @@ partial class SqliteAddPage
     this.NextButton.TabIndex = 7;
     this.NextButton.Text = "Подключиться";
     this.NextButton.UseVisualStyleBackColor = true;
+    this.NextButton.Click +=NextButton_Click;
     //
     // CancelButton
     //
@@ -54,6 +57,7 @@ partial class SqliteAddPage
     this.CancelButton.TabIndex = 7;
     this.CancelButton.Text = "Отмена";
     this.CancelButton.UseVisualStyleBackColor = true;
+    this.CancelButton.Click += CancelButton_Click;
     //
     // panel3
     //

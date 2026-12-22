@@ -27,7 +27,7 @@ public partial class SqliteAddPage : UserControl
       var db = this.DbBox.Text;
 
       if (string.IsNullOrWhiteSpace(db))
-        db = "currency.db";
+        db = "currancy.db";
 
       var connectionString = $"Data Source={db}";
       var options = DatabaseConfigeration.CreateOptions(DatabaseProvider.SQLite, connectionString);
