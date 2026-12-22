@@ -8,6 +8,7 @@ using Microsoft.Extensions.DependencyInjection;
 public partial class MainForm : Form
 {
   private ServiceProvider? _identityServices;
+  private IdentityAuthService? _authService;
   public PageManager pageManager{get; private set;}
   public AppConfiguration appConfiguration{get;} = new(AppContext.BaseDirectory);
 
@@ -21,6 +22,7 @@ public partial class MainForm : Form
     
 
     Load += MainForm_Load;
+    FormClosed += (_, _) => _identityServices?.Dispose();
   }
 
 
@@ -48,9 +50,7 @@ public partial class MainForm : Form
       ConfigureIdentity(options);
 
       var ratesRepository = new RatesRepository(factory);
-      pageManager.Register("Rates", () => new RatesPage(ratesRepository));
-
-      pageManager.Navigate("Rates");
+      OpenLogin(ratesRepository);
 
     }
     else
@@ -81,6 +81,18 @@ public partial class MainForm : Form
 
     _identityServices?.Dispose();
     _identityServices = services.BuildServiceProvider();
+    _authService = new IdentityAuthService(
+      _identityServices.GetRequiredService<IServiceScopeFactory>());
+  }
+
+  public void OpenLogin(RatesRepository ratesRepository)
+  {
+    pageManager.Register("Rates", () => new RatesPage(ratesRepository));
+    var authService = _authService
+      ?? throw new InvalidOperationException("Identity is not configured.");
+    pageManager.Register("Login", () => new LoginPage(authService));
+    pageManager.Register("Register", () => new RegisterPage(authService));
+    pageManager.Navigate("Login");
   }
 
 }

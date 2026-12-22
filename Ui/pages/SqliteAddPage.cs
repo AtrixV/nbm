@@ -43,8 +43,7 @@ public partial class SqliteAddPage : UserControl
         mainForm.ConfigureIdentity(options);
         await mainForm.appConfiguration.SetDataBaseProvider(DatabaseProvider.SQLite);
         await mainForm.appConfiguration.SetDataBaseConnectionString(connectionString);
-        mainForm.pageManager.Register("Rates", () => new RatesPage(ratesRepository));
-        mainForm.pageManager.Navigate("Rates");
+        mainForm.OpenLogin(ratesRepository);
       }
     }
     catch (System.Exception ex)
