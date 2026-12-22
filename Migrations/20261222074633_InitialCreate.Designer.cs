@@ -11,7 +11,7 @@ using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 namespace CurrancyApp.Migrations
 {
     [DbContext(typeof(ApplicationContext))]
-    [Migration("20261218114935_InitialCreate")]
+    [Migration("20261222074633_InitialCreate")]
     partial class InitialCreate
     {
         /// <inheritdoc />

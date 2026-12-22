@@ -47,6 +47,8 @@ public class AppConfiguration
   {
     var json = JsonNode.Parse(await File.ReadAllTextAsync(_path));
 
+    json!["ConnectionStrings"] ??= new JsonObject();
+
     json!["ConnectionStrings"]!["DefaultConnection"] = connectionString;
     await Save(json);
   }
