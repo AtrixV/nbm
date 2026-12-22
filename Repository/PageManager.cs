@@ -47,6 +47,8 @@ public class PageManager : IDisposable
       
     }
 
+    // if(page.FindForm() is MainForm mainForm)
+
     _container.Controls.Clear();
     _container.Controls.Add(page);
 

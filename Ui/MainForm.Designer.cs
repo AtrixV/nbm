@@ -32,7 +32,6 @@ partial class MainForm
         // mainpanel
         //
         this.mainpanel.Anchor = ((System.Windows.Forms.AnchorStyles)(System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left));
-        this.mainpanel.BackColor = System.Drawing.SystemColors.ActiveCaptionText;
         this.mainpanel.Location = new System.Drawing.Point(0, 0);
         this.mainpanel.MaximumSize = new System.Drawing.Size(800, 450);
         this.mainpanel.MinimumSize = new System.Drawing.Size(800, 450);
@@ -41,12 +40,12 @@ partial class MainForm
         //
         // MainForm
         //
-        this.ClientSize = new System.Drawing.Size(800, 450);
+        this.ClientSize = new System.Drawing.Size(900, 550);
         this.Controls.Add(this.mainpanel);
         this.MaximizeBox = false;
-        this.MaximumSize = new System.Drawing.Size(800, 450);
+        this.MaximumSize = new System.Drawing.Size(900, 550);
         this.MinimizeBox = false;
-        this.MinimumSize = new System.Drawing.Size(800, 450);
+        this.MinimumSize = new System.Drawing.Size(900, 550);
         this.Resize += (s, e) => CenterPanel();
     }
 
