@@ -27,7 +27,25 @@ partial class MainForm
     /// </summary>
     private void InitializeComponent()
     {
+        this.label2 = new System.Windows.Forms.Label();
+        this.label1 = new System.Windows.Forms.Label();
         this.mainpanel = new System.Windows.Forms.Panel();
+        //
+        // label2
+        //
+        this.label2.AutoSize = true;
+        this.label2.Location = new System.Drawing.Point(474, 499);
+        this.label2.Size = new System.Drawing.Size(38, 16);
+        this.label2.TabIndex = 2;
+        this.label2.Text = "label2";
+        //
+        // label1
+        //
+        this.label1.AutoSize = true;
+        this.label1.Location = new System.Drawing.Point(824, 363);
+        this.label1.Size = new System.Drawing.Size(36, 16);
+        this.label1.TabIndex = 1;
+        this.label1.Text = "label1";
         //
         // mainpanel
         //
@@ -41,6 +59,8 @@ partial class MainForm
         // MainForm
         //
         this.ClientSize = new System.Drawing.Size(900, 550);
+        this.Controls.Add(this.label2);
+        this.Controls.Add(this.label1);
         this.Controls.Add(this.mainpanel);
         this.MaximizeBox = false;
         this.MaximumSize = new System.Drawing.Size(900, 550);
@@ -53,4 +73,6 @@ partial class MainForm
 
 
     private System.Windows.Forms.Panel mainpanel;
+    private System.Windows.Forms.Label label1;
+    private System.Windows.Forms.Label label2;
 }
