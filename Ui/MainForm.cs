@@ -1,11 +1,13 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Infrastructure;
-using Microsoft.EntityFrameworkCore.Storage;
-using Microsoft.Extensions.Configuration;
+
+using Microsoft.AspNetCore.Identity;
+using Microsoft.Extensions.DependencyInjection;
 
 
 public partial class MainForm : Form
 {
+  private ServiceProvider? _identityServices;
   public PageManager pageManager{get; private set;}
   public AppConfiguration appConfiguration{get;} = new(AppContext.BaseDirectory);
 
@@ -41,7 +43,9 @@ public partial class MainForm : Form
       await using (var db = await factory.CreateDbContextAsync())
       {
         await db.Database.MigrateAsync();
+
       }
+      ConfigureIdentity(options);
 
       var ratesRepository = new RatesRepository(factory);
       pageManager.Register("Rates", () => new RatesPage(ratesRepository));
@@ -56,6 +60,27 @@ public partial class MainForm : Form
     }
 
 
+  }
+
+  public void ConfigureIdentity(DbContextOptions<ApplicationContext> options)
+  {
+    var services = new ServiceCollection();
+
+    services.AddLogging();
+    services.AddScoped<ApplicationContext>(
+      _ => new ApplicationContext(options));
+
+    services.AddIdentityCore<ApplicationUser>(identityOptions =>
+    {
+      identityOptions.Password.RequiredLength = 8;
+      identityOptions.Lockout.AllowedForNewUsers = true;
+      identityOptions.Lockout.MaxFailedAccessAttempts = 5;
+      identityOptions.Lockout.DefaultLockoutTimeSpan = TimeSpan.FromMinutes(15);
+    })
+    .AddEntityFrameworkStores<ApplicationContext>();
+
+    _identityServices?.Dispose();
+    _identityServices = services.BuildServiceProvider();
   }
 
 }

@@ -57,6 +57,7 @@ public partial class PostgresqlAddPage : UserControl
       var ratesRepository = new RatesRepository(factory);
       if (FindForm() is MainForm mainForm)
       {
+        mainForm.ConfigureIdentity(options);
         await mainForm.appConfiguration.SetDataBaseProvider(DatabaseProvider.PostgreSQL);
         await mainForm.appConfiguration.SetDataBaseConnectionString(connectionString);
         mainForm.pageManager.Register("Rates", ()=> new RatesPage(ratesRepository));
