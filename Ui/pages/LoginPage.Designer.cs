@@ -26,12 +26,12 @@ partial class LoginPage
   /// </summary>
   private void InitializeComponent()
   {
-    this.button2 = new System.Windows.Forms.Button();
+    this.nextButton = new System.Windows.Forms.Button();
     this.panel3 = new System.Windows.Forms.Panel();
     this.label7 = new System.Windows.Forms.Label();
     this.panel2 = new System.Windows.Forms.Panel();
-    this.textBox2 = new System.Windows.Forms.TextBox();
-    this.textBox1 = new System.Windows.Forms.TextBox();
+    this.PassBox = new System.Windows.Forms.TextBox();
+    this.userNameBox = new System.Windows.Forms.TextBox();
     this.panel1 = new System.Windows.Forms.Panel();
     this.label3 = new System.Windows.Forms.Label();
     this.label1 = new System.Windows.Forms.Label();
@@ -42,14 +42,15 @@ partial class LoginPage
     this.panel1.SuspendLayout();
     this.SuspendLayout();
     //
-    // button2
+    // nextButton
     //
-    this.button2.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
-    this.button2.Location = new System.Drawing.Point(459, 320);
-    this.button2.Size = new System.Drawing.Size(123, 30);
-    this.button2.TabIndex = 7;
-    this.button2.Text = "Войти";
-    this.button2.UseVisualStyleBackColor = true;
+    this.nextButton.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
+    this.nextButton.Location = new System.Drawing.Point(459, 320);
+    this.nextButton.Size = new System.Drawing.Size(123, 30);
+    this.nextButton.TabIndex = 7;
+    this.nextButton.Text = "Войти";
+    this.nextButton.UseVisualStyleBackColor = true;
+    this.nextButton.Click += this.nextButton_Click;
     //
     // panel3
     //
@@ -70,27 +71,27 @@ partial class LoginPage
     //
     // panel2
     //
-    this.panel2.Controls.Add(this.textBox2);
-    this.panel2.Controls.Add(this.textBox1);
+    this.panel2.Controls.Add(this.PassBox);
+    this.panel2.Controls.Add(this.userNameBox);
     this.panel2.Location = new System.Drawing.Point(128, 12);
     this.panel2.Size = new System.Drawing.Size(224, 70);
     this.panel2.TabIndex = 5;
     //
-    // textBox2
+    // PassBox
     //
-    this.textBox2.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
-    this.textBox2.Location = new System.Drawing.Point(12, 40);
-    this.textBox2.Size = new System.Drawing.Size(200, 22);
-    this.textBox2.TabIndex = 4;
-    this.textBox2.Text = "";
+    this.PassBox.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
+    this.PassBox.Location = new System.Drawing.Point(12, 40);
+    this.PassBox.Size = new System.Drawing.Size(200, 22);
+    this.PassBox.TabIndex = 4;
+    this.PassBox.Text = "";
     //
-    // textBox1
+    // userNameBox
     //
-    this.textBox1.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
-    this.textBox1.Location = new System.Drawing.Point(12, 12);
-    this.textBox1.Size = new System.Drawing.Size(200, 22);
-    this.textBox1.TabIndex = 4;
-    this.textBox1.Text = "";
+    this.userNameBox.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
+    this.userNameBox.Location = new System.Drawing.Point(12, 12);
+    this.userNameBox.Size = new System.Drawing.Size(200, 22);
+    this.userNameBox.TabIndex = 4;
+    this.userNameBox.Text = "";
     //
     // panel1
     //
@@ -140,7 +141,7 @@ partial class LoginPage
     //
     // LoginPage
     //
-    this.Controls.Add(this.button2);
+    this.Controls.Add(this.nextButton);
     this.Controls.Add(this.panel3);
     this.Controls.Add(this.label2);
     this.Controls.Add(this.statusStrip1);
@@ -161,10 +162,10 @@ partial class LoginPage
   private System.Windows.Forms.Label label3;
   private System.Windows.Forms.Label label7;
   private System.Windows.Forms.StatusStrip statusStrip1;
-  private System.Windows.Forms.TextBox textBox1;
   private System.Windows.Forms.Panel panel1;
   private System.Windows.Forms.Panel panel2;
-  private System.Windows.Forms.TextBox textBox2;
   private System.Windows.Forms.Panel panel3;
-  private System.Windows.Forms.Button button2;
+  private System.Windows.Forms.TextBox userNameBox;
+  private System.Windows.Forms.TextBox PassBox;
+  private System.Windows.Forms.Button nextButton;
 }
