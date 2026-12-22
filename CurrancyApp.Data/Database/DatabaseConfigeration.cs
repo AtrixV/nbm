@@ -10,11 +10,11 @@ public class DatabaseConfigeration
         switch (provider) 
         {
             case DatabaseProvider.PostgreSQL:
-                optionsBuilder.UseNpgsql(connectionString);
+                optionsBuilder.UseNpgsql(connectionString, option =>option.MigrationsAssembly("CurrancyApp.Migrations.PostgreSQL"));
                 break;
             case DatabaseProvider.SQLite:
                 // Requires the Microsoft.EntityFrameworkCore.Sqlite NuGet package.
-                optionsBuilder.UseSqlite(connectionString);
+                optionsBuilder.UseSqlite(connectionString, option => option.MigrationsAssembly("CurrancyApp.Migrations.SQLite"));
                 break;
             default:
                 throw new NotSupportedException($"Database provider {provider} is not supported");
