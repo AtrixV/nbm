@@ -42,12 +42,12 @@ partial class SqliteAddPage
     // NextButton
     //
     this.NextButton.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
-    this.NextButton.Location = new System.Drawing.Point(563, 392);
-    this.NextButton.Size = new System.Drawing.Size(123, 30);
+    this.NextButton.Location = new System.Drawing.Point(552, 392);
+    this.NextButton.Size = new System.Drawing.Size(140, 30);
     this.NextButton.TabIndex = 7;
     this.NextButton.Text = "Подключиться";
     this.NextButton.UseVisualStyleBackColor = true;
-    this.NextButton.Click +=NextButton_Click;
+    this.NextButton.Click += this.NextButton_Click;
     //
     // CancelButton
     //
@@ -57,7 +57,7 @@ partial class SqliteAddPage
     this.CancelButton.TabIndex = 7;
     this.CancelButton.Text = "Отмена";
     this.CancelButton.UseVisualStyleBackColor = true;
-    this.CancelButton.Click += CancelButton_Click;
+    this.CancelButton.Click += this.CancelButton_Click;
     //
     // panel3
     //
