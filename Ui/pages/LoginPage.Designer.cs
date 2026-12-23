@@ -27,6 +27,7 @@ partial class LoginPage
   private void InitializeComponent()
   {
     this.nextButton = new System.Windows.Forms.Button();
+    this.registerButton = new System.Windows.Forms.Button();
     this.panel3 = new System.Windows.Forms.Panel();
     this.label7 = new System.Windows.Forms.Label();
     this.panel2 = new System.Windows.Forms.Panel();
@@ -51,6 +52,16 @@ partial class LoginPage
     this.nextButton.Text = "Войти";
     this.nextButton.UseVisualStyleBackColor = true;
     this.nextButton.Click += this.nextButton_Click;
+    //
+    // registerButton
+    //
+    this.registerButton.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
+    this.registerButton.Location = new System.Drawing.Point(320, 320);
+    this.registerButton.Size = new System.Drawing.Size(123, 30);
+    this.registerButton.TabIndex = 8;
+    this.registerButton.Text = "Регистрация";
+    this.registerButton.UseVisualStyleBackColor = true;
+    this.registerButton.Click += this.registerButton_Click;
     //
     // panel3
     //
@@ -142,6 +153,7 @@ partial class LoginPage
     // LoginPage
     //
     this.Controls.Add(this.nextButton);
+    this.Controls.Add(this.registerButton);
     this.Controls.Add(this.panel3);
     this.Controls.Add(this.label2);
     this.Controls.Add(this.statusStrip1);
@@ -168,4 +180,5 @@ partial class LoginPage
   private System.Windows.Forms.TextBox userNameBox;
   private System.Windows.Forms.TextBox PassBox;
   private System.Windows.Forms.Button nextButton;
+  private System.Windows.Forms.Button registerButton;
 }

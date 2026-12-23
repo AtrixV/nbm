@@ -45,6 +45,31 @@ public class RatesRepository
     return exchangeRates;
   }
 
+  public async Task<(DateOnly? MinDate, DateOnly? MaxDate)> GetRateDateRange()
+{
+    await using var db = await _factory.CreateDbContextAsync();
+
+    if (!await db.ExchangeRates.AnyAsync())
+        return (null, null);
+
+    var minDate = await db.ExchangeRates.MinAsync(rate => rate.Date);
+    var maxDate = await db.ExchangeRates.MaxAsync(rate => rate.Date);
+
+    return (minDate, maxDate);
+}
+
+  public async Task<int?> GetCount()
+{
+    await using var db = await _factory.CreateDbContextAsync();
+
+    if (!await db.ExchangeRates.AnyAsync())
+        return null;
+
+    var count = await db.ExchangeRates.CountAsync();
+
+    return count;
+}
+
 
 }
 

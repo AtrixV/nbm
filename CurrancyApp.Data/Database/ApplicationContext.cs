@@ -1,6 +1,7 @@
+using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 
-public class ApplicationContext : DbContext
+public class ApplicationContext : IdentityDbContext<ApplicationUser>
 {
   public DbSet<ExchangeRate> ExchangeRates{ get; set;} = null!;
 

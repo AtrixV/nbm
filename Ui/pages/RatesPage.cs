@@ -236,10 +236,10 @@ public partial class RatesPage : UserControl
 
   private async Task UpdateDatabaseDateRange()
   {
-    var allRates = await _ratesRepository.getExchangeRate(DateOnly.MinValue, DateOnly.MaxValue);
-    dateRangeStatusLabel.Text = allRates.Count == 0
+    var (minDate, maxDate) = await _ratesRepository.GetRateDateRange();
+    dateRangeStatusLabel.Text = minDate == null || maxDate == null
       ? "Даты в базе: нет данных"
-      : $"Даты в базе: {allRates.Min(rate => rate.Date):dd.MM.yyyy} — {allRates.Max(rate => rate.Date):dd.MM.yyyy}";
+      : $"Даты в базе: {minDate:dd.MM.yyyy} — {maxDate:dd.MM.yyyy}";
   }
 
   private void SetLoading(bool isLoading)
