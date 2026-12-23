@@ -63,9 +63,9 @@ partial class StarterPage
         //
         // label1
         //
-        this.label1.AutoSize = true;
+        this.label1.AutoSize = false;
         this.label1.Font = new System.Drawing.Font("Segoe UI", 20F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point);
-        this.label1.Location = new System.Drawing.Point(118, 36);
+        this.label1.Location = new System.Drawing.Point(12, 12);
         this.label1.Size = new System.Drawing.Size(776, 40);
         this.label1.TabIndex = 0;
         this.label1.Text = " Отсутствует подключение к Базе данных";

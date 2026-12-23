@@ -133,7 +133,7 @@ partial class LoginPage
     //
     // label2
     //
-    this.label2.AutoSize = true;
+    this.label2.AutoSize = false;
     this.label2.Cursor = System.Windows.Forms.Cursors.Default;
     this.label2.Font = new System.Drawing.Font("Segoe UI", 18F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point);
     this.label2.Location = new System.Drawing.Point(12, 12);

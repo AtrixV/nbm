@@ -31,11 +31,12 @@ partial class RegisterPage
     //
     // titleLabel
     //
-    this.titleLabel.AutoSize = true;
+    this.titleLabel.AutoSize = false;
     this.titleLabel.Font = new System.Drawing.Font("Segoe UI", 18F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point);
     this.titleLabel.Location = new System.Drawing.Point(12, 12);
-    this.titleLabel.Size = new System.Drawing.Size(173, 32);
+    this.titleLabel.Size = new System.Drawing.Size(776, 32);
     this.titleLabel.Text = "Регистрация";
+    this.titleLabel.TextAlign = ContentAlignment.MiddleCenter;
     //
     // userNameLabel
     //
