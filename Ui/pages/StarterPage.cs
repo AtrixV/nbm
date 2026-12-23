@@ -20,4 +20,9 @@ public partial class StarterPage : UserControl
       mainForm.pageManager.Navigate("Sqlite");
     }
   }
+
+  private void label2_Click(object sender, System.EventArgs e)
+  {
+  
+  }
 }
