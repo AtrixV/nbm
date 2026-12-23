@@ -1,9 +1,4 @@
-using System.Windows.Forms;
-using DotNetEnv;
-using Npgsql;
-using Microsoft.Extensions.Configuration;
-using System.Text.Json;
-using Microsoft.EntityFrameworkCore;
+
 
 internal static class Program
 {
