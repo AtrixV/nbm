@@ -36,7 +36,7 @@ public partial class PostgresqlAddPage : UserControl
       }
 
       if (string.IsNullOrWhiteSpace(db))
-        db = "currency_db";
+        db = "currancy_db";
 
       bool connect = await DatabaseConfigeration.CheckConnection(DatabaseProvider.PostgreSQL, 
       $"Host={host};Port={port};Username={username};Password={pass};Database=postgres");
@@ -60,8 +60,7 @@ public partial class PostgresqlAddPage : UserControl
         mainForm.ConfigureIdentity(options);
         await mainForm.appConfiguration.SetDataBaseProvider(DatabaseProvider.PostgreSQL);
         await mainForm.appConfiguration.SetDataBaseConnectionString(connectionString);
-        mainForm.pageManager.Register("Rates", ()=> new RatesPage(ratesRepository));
-        mainForm.pageManager.Navigate("Rates");
+        mainForm.OpenLogin(ratesRepository);
       }
     }
     catch (System.Exception ex)

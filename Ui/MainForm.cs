@@ -28,20 +28,15 @@ public partial class MainForm : Form
 
   private async void MainForm_Load(object? sender, EventArgs e)
   {
-
-
-
-
     string? connectionString = appConfiguration.GetConnectionString();
     DatabaseProvider? dataBaseName = appConfiguration.GetConnectionProvider();
 
     if (!string.IsNullOrWhiteSpace(connectionString) &&
-    dataBaseName != null && await DatabaseConfigeration.CheckConnection(dataBaseName.Value, connectionString))
+    dataBaseName != null  && await DatabaseConfigeration.CheckConnection(dataBaseName.Value, connectionString))
     {
       var options = DatabaseConfigeration.CreateOptions(dataBaseName.Value, connectionString!);
 
-      IDbContextFactory<ApplicationContext> factory =
-      new PooledDbContextFactory<ApplicationContext>(options);
+      IDbContextFactory<ApplicationContext> factory =  new PooledDbContextFactory<ApplicationContext>(options);
       await using (var db = await factory.CreateDbContextAsync())
       {
         await db.Database.MigrateAsync();
