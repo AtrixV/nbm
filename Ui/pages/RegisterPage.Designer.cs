@@ -31,11 +31,12 @@ partial class RegisterPage
     //
     // titleLabel
     //
-    this.titleLabel.AutoSize = true;
+    this.titleLabel.AutoSize = false;
     this.titleLabel.Font = new System.Drawing.Font("Segoe UI", 18F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point);
     this.titleLabel.Location = new System.Drawing.Point(12, 12);
-    this.titleLabel.Size = new System.Drawing.Size(173, 32);
+    this.titleLabel.Size = new System.Drawing.Size(776, 32);
     this.titleLabel.Text = "Регистрация";
+    this.titleLabel.TextAlign = ContentAlignment.MiddleCenter;
     //
     // userNameLabel
     //
@@ -94,7 +95,7 @@ partial class RegisterPage
     // registerButton
     //
     this.registerButton.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
-    this.registerButton.Location = new System.Drawing.Point(390, 320);
+    this.registerButton.Location = new System.Drawing.Point(435, 318);
     this.registerButton.Size = new System.Drawing.Size(170, 32);
     this.registerButton.TabIndex = 4;
     this.registerButton.Text = "Создать аккаунт";
@@ -104,7 +105,7 @@ partial class RegisterPage
     // backButton
     //
     this.backButton.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
-    this.backButton.Location = new System.Drawing.Point(250, 320);
+    this.backButton.Location = new System.Drawing.Point(295, 318);
     this.backButton.Size = new System.Drawing.Size(120, 32);
     this.backButton.TabIndex = 3;
     this.backButton.Text = "Назад";
@@ -123,7 +124,7 @@ partial class RegisterPage
     this.Controls.Add(this.confirmPassBox);
     this.Controls.Add(this.registerButton);
     this.Controls.Add(this.backButton);
-    this.Size = new System.Drawing.Size(794, 437);
+    this.Size = new System.Drawing.Size(800, 450);
     this.ResumeLayout(false);
     this.PerformLayout();
   }

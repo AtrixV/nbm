@@ -52,8 +52,8 @@ partial class PostgresqlAddPage
         // button2
         //
         this.button2.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
-        this.button2.Location = new System.Drawing.Point(563, 386);
-        this.button2.Size = new System.Drawing.Size(123, 30);
+        this.button2.Location = new System.Drawing.Point(552, 386);
+        this.button2.Size = new System.Drawing.Size(140, 30);
         this.button2.TabIndex = 7;
         this.button2.Text = "Подключиться";
         this.button2.UseVisualStyleBackColor = true;
