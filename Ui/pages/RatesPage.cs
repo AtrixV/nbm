@@ -4,6 +4,7 @@ public partial class RatesPage : UserControl
 {
 
   private readonly RatesRepository _ratesRepository;
+  private readonly BnmClient _bnmClient = new();
   public RatesPage(RatesRepository ratesRepository)
   {
     _ratesRepository = ratesRepository;
@@ -82,7 +83,7 @@ public partial class RatesPage : UserControl
             continue;
           }
 
-          var newRates = await BnmClient.getRates(currDate);
+          var newRates = await _bnmClient.getRates(currDate);
           if (newRates == null || newRates.Count == 0)
             throw new NoHaveDataException(currDate);
           

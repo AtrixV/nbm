@@ -18,4 +18,8 @@
     <Using Include="Xunit" />
   </ItemGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="..\CurrancyApp.Data\CurrancyApp.Data.csproj" />
+  </ItemGroup>
+
 </Project>

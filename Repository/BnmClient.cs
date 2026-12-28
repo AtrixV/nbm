@@ -1,19 +1,21 @@
 using System.Globalization;
 using System.Xml;
+using Microsoft.VisualBasic;
+using Superpower;
 
 
 public class BnmClient
 {
-  static private async Task<XmlDocument?> GetRatesXml(DateOnly date)
+  private readonly HttpClient _client = new HttpClient();
+  private async Task<XmlDocument?> GetRatesXml(DateOnly date)
   {
-      var client = new HttpClient();
 
       using var request = new HttpRequestMessage(
           HttpMethod.Get,
           "https://www.bnm.md/ru/official_exchange_rates?get_xml=1&date=" + date.ToString("dd.MM.yyyy")
       );
 
-      using var response = await client.SendAsync(request);
+      using var response = await _client.SendAsync(request);
 
       string result = await response.Content.ReadAsStringAsync();
 
@@ -23,19 +25,23 @@ public class BnmClient
       return xDoc;
   }
 
-  public static async Task<List<ExchangeRate>?> getRates(DateOnly date)
+  public async Task<List<ExchangeRate>?> getRates(DateOnly date)
   {
     var xDoc = await GetRatesXml(date);
     if (xDoc == null)
       return null;
 
-    var ExchangeRates = new List<ExchangeRate>{};
+    var ExchangeRates  = ParseRates(xDoc, date);
+    return ExchangeRates;
+  }
 
-    var ratesXml = xDoc.DocumentElement;
-    if (ratesXml == null) 
+  public List<ExchangeRate> ParseRates(XmlDocument xml, DateOnly date)
+  {
+    var ExchangeRates = new List<ExchangeRate>();
+    var ratesXml = xml.DocumentElement;
+    if (ratesXml == null)
       return ExchangeRates;
-
-    foreach (XmlElement rate in ratesXml)
+    foreach (XmlElement rate in xml)
     {
       var newRate = new ExchangeRate();
 
@@ -62,6 +68,9 @@ public class BnmClient
       newRate.Date = date;
       ExchangeRates.Add(newRate);
     }
+
+
     return ExchangeRates;
+    
   }
 }
