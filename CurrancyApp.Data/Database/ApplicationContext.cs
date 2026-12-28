@@ -9,4 +9,11 @@ public class ApplicationContext : IdentityDbContext<ApplicationUser>
   {
     
   }
+
+    protected override void OnModelCreating(ModelBuilder builder)
+    {
+        base.OnModelCreating(builder);
+
+        builder.Entity<ExchangeRate>().HasIndex(er => new {er.Code, er.Date}).IsUnique();
+    }
 }

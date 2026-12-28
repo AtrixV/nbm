@@ -6,13 +6,11 @@ public class BnmClient
 {
   static private async Task<XmlDocument?> GetRatesXml(DateOnly date)
   {
-    try
-    {
       var client = new HttpClient();
 
       using var request = new HttpRequestMessage(
           HttpMethod.Get,
-          "https://www.bnm.md/ru/official_exchange_rates?get_xml=1&date=" + date
+          "https://www.bnm.md/ru/official_exchange_rates?get_xml=1&date=" + date.ToString("dd.MM.yyyy")
       );
 
       using var response = await client.SendAsync(request);
@@ -23,12 +21,6 @@ public class BnmClient
       xDoc.LoadXml(result);
 
       return xDoc;
-    }
-    catch (System.Exception)
-    {
-      return null;
-    }
-    
   }
 
   public static async Task<List<ExchangeRate>?> getRates(DateOnly date)

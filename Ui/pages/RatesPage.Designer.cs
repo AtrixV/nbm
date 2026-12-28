@@ -30,6 +30,7 @@ partial class RatesPage
     this.dataGridView1 = new System.Windows.Forms.DataGridView();
     this.emptyStateLabel = new System.Windows.Forms.Label();
     this.groupBox1 = new System.Windows.Forms.GroupBox();
+    this.button3 = new System.Windows.Forms.Button();
     this.button2 = new System.Windows.Forms.Button();
     this.button1 = new System.Windows.Forms.Button();
     this.label1 = new System.Windows.Forms.Label();
@@ -74,6 +75,7 @@ partial class RatesPage
     //
     // groupBox1
     //
+    this.groupBox1.Controls.Add(this.button3);
     this.groupBox1.Controls.Add(this.button2);
     this.groupBox1.Controls.Add(this.button1);
     this.groupBox1.Controls.Add(this.label1);
@@ -88,9 +90,18 @@ partial class RatesPage
     this.groupBox1.TabStop = false;
     this.groupBox1.Text = "Фильтр";
     //
+    // button3
+    //
+    this.button3.Location = new System.Drawing.Point(741, 17);
+    this.button3.Size = new System.Drawing.Size(19, 29);
+    this.button3.TabIndex = 10;
+    this.button3.Text = "button3";
+    this.button3.UseVisualStyleBackColor = true;
+    this.button3.Click += this.button3_Click;
+    //
     // button2
     //
-    this.button2.Location = new System.Drawing.Point(619, 15);
+    this.button2.Location = new System.Drawing.Point(590, 15);
     this.button2.Size = new System.Drawing.Size(139, 30);
     this.button2.TabIndex = 9;
     this.button2.Text = "Загрузить за месяц";
@@ -98,7 +109,7 @@ partial class RatesPage
     //
     // button1
     //
-    this.button1.Location = new System.Drawing.Point(487, 15);
+    this.button1.Location = new System.Drawing.Point(478, 16);
     this.button1.Size = new System.Drawing.Size(100, 30);
     this.button1.TabIndex = 9;
     this.button1.Text = "Показать";
@@ -135,7 +146,6 @@ partial class RatesPage
     this.dateTimePicker2.Location = new System.Drawing.Point(192, 15);
     this.dateTimePicker2.Size = new System.Drawing.Size(105, 31);
     this.dateTimePicker2.TabIndex = 5;
-
     //
     // label3
     //
@@ -217,4 +227,5 @@ partial class RatesPage
   private System.Windows.Forms.ToolStripStatusLabel recordsStatusLabel;
   private System.Windows.Forms.ToolStripStatusLabel dateRangeStatusLabel;
   private System.Windows.Forms.ToolStripProgressBar loadProgressBar;
+  private System.Windows.Forms.Button button3;
 }

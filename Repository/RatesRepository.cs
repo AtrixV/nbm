@@ -70,6 +70,18 @@ public class RatesRepository
     return count;
 }
 
+  public async Task DellAllRates()
+  {
+    await using var db = await _factory.CreateDbContextAsync();
+
+    if(!await db.ExchangeRates.AnyAsync())
+    {
+      return;
+    }
+
+    await db.ExchangeRates.ExecuteDeleteAsync();
+  }
+
 
 }
 

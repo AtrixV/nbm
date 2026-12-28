@@ -1,3 +1,5 @@
+using Microsoft.EntityFrameworkCore;
+
 public partial class RatesPage : UserControl
 {
 
@@ -67,8 +69,11 @@ public partial class RatesPage : UserControl
 
       HashSet<DateOnly> haveDates = await _ratesRepository.GetRateDates(startDate, endDate);
 
+      string currDateText;
+
       for (var currDate = startDate; currDate <= endDate; currDate = currDate.AddDays(1))
       {
+          currDateText = currDate.ToString("dd.MM.yyyy");
         try
         {
           if (haveDates.Contains(currDate))
@@ -77,34 +82,34 @@ public partial class RatesPage : UserControl
             continue;
           }
 
-          var newRates = await BnmClient.getRates(currDate)
-            ?? throw new NoHaveDataException(currDate);
+          var newRates = await BnmClient.getRates(currDate);
+          if (newRates == null || newRates.Count == 0)
+            throw new NoHaveDataException(currDate);
+          
           await _ratesRepository.pushRateInDB(
               newRates
             );
+
           loaded++;
 
         }
-
+        catch (HttpRequestException)
+        {
+          errors.Add($"{currDateText} - Отсутствует подключение к интернету");
+          MessageBox.Show("Отсутствует Подключение у интернету. Добавление остановлено", "Подключитесь к интернету", MessageBoxButtons.OK, MessageBoxIcon.Error);
+          break;
+        }
         catch (NoHaveDataException ex)
         {
-          errors.Add(ex.Message);
+          errors.Add($"{currDateText} - {ex.Message}");
         }
-        catch (Npgsql.NpgsqlException ex)
+        catch (DbUpdateException)
         {
-          MessageBox.Show(
-            this,
-            $"Не удалось загрузить В базу данных курсы валют: {ex.Message}",
-            "Ошибка загрузки",
-            MessageBoxButtons.OK,
-            MessageBoxIcon.Error);
-
-          errors.Add($"{currDate} - Ошибка загрузки в Базу данных");
-          break;
+          errors.Add($"{currDateText} - Ошибка Записи, Запись уже существует");
         }
         catch (System.Exception)
         {
-          errors.Add($"{currDate} - Ошибка получения данных");
+          errors.Add($"{currDateText} - Ошибка получения данных");
         }
 
       }
@@ -250,5 +255,14 @@ public partial class RatesPage : UserControl
 
     if (isLoading)
       dateRangeStatusLabel.Text = "Загрузка курсов...";
+  }
+
+  private async void button3_Click(object? sender, System.EventArgs e)
+  {
+    await _ratesRepository.DellAllRates();
+
+    await UpdateCurrencies();
+    await UpdateTableRate();
+    await UpdateDatabaseDateRange();
   }
 }
