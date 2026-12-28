@@ -11,10 +11,6 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <None Update="appsettings.json" CopyToOutputDirectory="Always" CopyToPublishDirectory="PreserveNewest" />
-  </ItemGroup>
-
-  <ItemGroup>
     <Compile Remove="CurrancyApp.Data/**/*.cs;CurrancyApp.Migrations.PostgreSQL/**/*.cs;CurrancyApp.Migrations.SQLite/**/*.cs" />
   </ItemGroup>
 
