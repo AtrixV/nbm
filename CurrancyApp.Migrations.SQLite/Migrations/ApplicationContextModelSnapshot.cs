@@ -105,6 +105,9 @@ namespace CurrancyApp.Migrations.SQLite.Migrations
 
                     b.HasKey("Id");
 
+                    b.HasIndex("Code", "Date")
+                        .IsUnique();
+
                     b.ToTable("ExchangeRates");
                 });
 

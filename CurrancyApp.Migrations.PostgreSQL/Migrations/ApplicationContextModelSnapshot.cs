@@ -112,6 +112,9 @@ namespace CurrancyApp.Migrations.PostgreSQL.Migrations
 
                     b.HasKey("Id");
 
+                    b.HasIndex("Code", "Date")
+                        .IsUnique();
+
                     b.ToTable("ExchangeRates");
                 });
 
